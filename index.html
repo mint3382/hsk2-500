@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSK 2급 500단어</title>
+<meta name="claude:search" content="HSK 3.0 2급 시험 범위 단어 500개(1급 300 + 2급 200)를 레슨 단위로 외우는 학습 페이지. 듀오링고처럼 길을 따라 10단어 레슨을 열고, 단어 카드와 뜻·한자·성조·듣기 퀴즈를 풀며 진도와 연속 학습일을 쌓는다. 단어마다 AI 음성으로 녹음한 표준어 발음과 글자별 한자 풀이(번체, 한국 한자 훈음, 뜻·소리 구성, 같은 글자가 든 단어)가 나오고, 붉은 田字格 연습장 느낌의 화면에 전체 단어장 검색과 손글씨 한자 100자 체크 목록이 있다. 중국어 단어장, 플래시카드, 어휘 퀴즈 앱.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=Noto+Sans:wght@500;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, encouraging but tidy
+   IDEA a Chinese 田字格 practice workbook: red grid squares, stamped progress
+   PICTURE the lesson path: a winding column of grid-square stamps, each holding its first character
+   COLOUR white paper, ink, vermilion grid red leads, jade for correct, marigold for XP
+   TYPE Noto Serif SC for hanzi, IBM Plex Sans KR for Korean, Noto Sans for pinyin
+   LAYOUT red header band with stats; one centered 720px column (path / list / grid); lesson is a full-screen sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16110f);--ink:light-dark(#1d1714,#f3ece6);--mute:light-dark(#6f6460,#b3a6a0);--red:light-dark(#c8371f,#ef6a4f);--redbg:light-dark(#c8371f,#7a2112);--grid:light-dark(#e9a396,#7b3a2e);--jade:light-dark(#1d7a57,#4cc495);--jadebg:light-dark(#e3f4ec,#123426);--errbg:light-dark(#fbe7e3,#3a1712);--gold:light-dark(#e9a100,#ffc53d);--line:light-dark(#ece4df,#33292550);--card:light-dark(#fff,#1f1815);--soft:light-dark(#faf5f2,#1d1613);--t1:light-dark(#d1342a,#ff7b6e);--t2:light-dark(#c77700,#ffb547);--t3:light-dark(#21843f,#5fd17e);--t4:light-dark(#2459c4,#79a7ff);--t5:light-dark(#8a807b,#9d928c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.hz{font-family:"Noto Serif SC","Songti SC",serif}
+.py{font-family:"Noto Sans",system-ui,sans-serif}
+.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--redbg);color:#fff;padding:20px max(5vw,16px) 0}
+.top-in{max-width:760px;margin:0 auto}
+.top h1{font-size:clamp(30px,6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
+.top p{margin:0;opacity:.88;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 16px}
+.stat{background:#ffffff1f;border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:clamp(22px,5vw,30px);line-height:1.1;white-space:nowrap}
+.stat span{font-size:13px;opacity:.9}
+.bar{height:8px;border-radius:8px;background:#ffffff33;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--gold);width:0}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs a{color:#fff;text-decoration:none;padding:12px 14px 10px;border-radius:12px 12px 0 0;font-weight:600;opacity:.85;min-height:44px}
+.tabs a.on{background:var(--bg);color:var(--red);opacity:1}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+.view{display:none}.view.on{display:block}
+</style>
+<header class="top">
+  <div class="top-in">
+    <h1>HSK 2급 500단어</h1>
+    <p>HSK 3.0 공식 대강 기준 · 1급 300개 + 2급 200개 · 레슨당 10단어 · <span id="aud">AI 발음 불러오는 중</span></p>
+    <div class="stats">
+      <div class="stat"><b id="sKnown">0</b><span>외운 단어 / 500</span><div class="bar"><i id="sBar"></i></div></div>
+      <div class="stat"><b id="sStreak">0일</b><span>연속 학습</span></div>
+      <div class="stat"><b id="sXp">0</b><span>오늘 XP</span></div>
+    </div>
+    <nav class="tabs" aria-label="보기">
+      <a href="#path" id="tab-path">학습 경로</a>
+      <a href="#words" id="tab-words">단어장</a>
+      <a href="#writing" id="tab-writing">손글씨 100자</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.review{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:8px;background:var(--soft)}
+.review h2{font-size:18px;margin:0}
+.review p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.btn{border:0;border-radius:14px;padding:12px 20px;font-weight:700;min-height:48px;background:var(--red);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.btn.g{background:var(--jade);box-shadow:0 4px 0 color-mix(in srgb,var(--jade) 55%,#000)}
+.btn:disabled,.btn.g:disabled{background:var(--line);color:var(--mute);box-shadow:none;cursor:default}
+.unit{margin:28px 0 6px;border-radius:18px;padding:14px 18px;color:#fff;background:var(--redbg)}
+.unit.alt{background:var(--jade)}
+.unit h3{margin:0;font-size:20px}
+.unit p{margin:2px 0 0;font-size:14px;opacity:.92}
+.nodes{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0 6px}
+.node{display:flex;flex-direction:column;align-items:center;gap:4px;transform:translateX(calc(var(--x) * 1px));background:none;border:0;padding:0}
+.sq{width:76px;height:76px;border:2.5px solid var(--grid);border-radius:12px;position:relative;display:grid;place-items:center;font-size:40px;background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--grid)}
+.sq::before,.sq::after{content:"";position:absolute;border-color:var(--grid);opacity:.55}
+.sq::before{left:50%;top:6px;bottom:6px;border-left:1.5px dashed}
+.sq::after{top:50%;left:6px;right:6px;border-top:1.5px dashed}
+.sq span{position:relative;z-index:1}
+.node.done .sq{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--red) 55%,#000)}
+.node.done .sq::before,.node.done .sq::after{border-color:#fff;opacity:.35}
+.node.next .sq{border-color:var(--red);outline:4px solid color-mix(in srgb,var(--red) 30%,transparent);outline-offset:4px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{outline-offset:9px;outline-color:transparent}}
+.node small{font-size:13px;color:var(--mute);white-space:nowrap}
+.node:active .sq{transform:translateY(4px);box-shadow:0 1px 0 var(--grid)}
+</style>
+<main>
+<section class="view" id="v-path" aria-label="학습 경로">
+  <div class="review">
+    <div><h2>복습하기</h2><p id="revInfo">레슨을 하나 끝내면 틀린 단어와 약한 단어를 모아 복습할 수 있어요.</p></div>
+    <button class="btn g" id="revBtn" disabled>복습 15문제</button>
+  </div>
+  <div id="path"></div>
+</section>
+
+<style>
+.tools{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.tools input{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:48px}
+.segs{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 12px;min-height:40px;font-size:14px}
+.seg button.on{background:var(--red);color:#fff}
+.count{color:var(--mute);font-size:14px;margin:0 0 6px}
+.row{display:grid;grid-template-columns:2.6em minmax(5.5em,auto) minmax(0,1fr) 44px;gap:4px 12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.row .n{color:var(--mute);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.row .hz{font-size:26px;line-height:1.2}
+.row .hz u{text-decoration:none;border-bottom:2px solid var(--gold)}
+.row .m b{display:block;font-weight:500;font-size:15px}
+.row .m span{font-size:15px}
+.row .m em{font-style:normal;color:var(--mute);font-size:13px;margin-left:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:middle}
+.dot.s1{background:var(--gold)}.dot.s2{background:var(--jade)}
+.spk{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center}
+.spk svg{width:20px;height:20px}
+.legend{font-size:13px;color:var(--mute);margin:4px 0 10px}
+.hj{margin:18px auto 0;text-align:left;max-width:540px;border-top:2px dashed var(--grid);padding-top:12px}
+.hj h3{font-size:15px;color:var(--mute);margin:0 0 4px;font-weight:600}
+.hjc{display:grid;grid-template-columns:60px minmax(0,1fr);gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hjc:last-child{border-bottom:0}
+.hjc .g{font-size:42px;line-height:1.05;text-align:center;color:var(--red)}
+.hjc .g small{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+.hjc b{font-size:17px}
+.hjc p{margin:2px 0 0;font-size:15px;line-height:1.45}
+.rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rel span{border:1.5px solid var(--line);border-radius:10px;padding:3px 9px;font-size:14px;background:var(--soft)}
+.rel span .hz{font-size:17px;margin-right:4px}
+.row{cursor:pointer}
+.row[aria-expanded=true]{background:var(--soft)}
+.rowd{padding:0 8px 12px 3.4em;border-bottom:1px solid var(--line);background:var(--soft)}
+.rowd .hj{margin:0;border-top:0;padding-top:0;max-width:none}
+@media(max-width:600px){.rowd{padding-left:8px}}
+.fb .hun{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+
+</style>
+<section class="view" id="v-words" aria-label="단어장">
+  <div class="tools">
+    <input id="q" type="search" placeholder="한자, 병음(성조 없이 OK), 뜻, 훈음(예: 번개)으로 검색" autocomplete="off">
+    <div class="segs">
+      <div class="seg" id="fLv"><button data-v="0" class="on">전체</button><button data-v="1">1급</button><button data-v="2">2급</button></div>
+      <div class="seg" id="fSt"><button data-v="a" class="on">전체</button><button data-v="0">모름</button><button data-v="1">학습 중</button><button data-v="2">외움</button></div>
+    </div>
+  </div>
+  <p class="legend">단어를 누르면 글자별 한자 풀이가 펼쳐져요 · <span class="dot"></span>모름 <span class="dot s1"></span>학습 중 <span class="dot s2"></span>외움 · 노란 밑줄 = 손글씨 100자에 들어가는 글자 · 병음 색 = 성조 <span class="t1 py">1</span> <span class="t2 py">2</span> <span class="t3 py">3</span> <span class="t4 py">4</span> <span class="t5 py">경성</span></p>
+  <p class="count" id="cnt"></p>
+  <div id="list"></div>
+</section>
+
+<style>
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.wgrid .sq{width:auto;height:auto;aspect-ratio:1;font-size:32px;box-shadow:none;border-width:2px;border-radius:8px}
+.wgrid button{padding:0;border:0;background:none}
+.wgrid button.on .sq{background:var(--jadebg);border-color:var(--jade)}
+.whead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.whead h2{margin:0;font-size:22px}
+.whead p{margin:0;color:var(--mute);font-size:14px}
+</style>
+<section class="view" id="v-writing" aria-label="손글씨 한자 100자">
+  <div class="whead"><h2>손으로 쓸 줄 알아야 하는 한자 100자</h2><p id="wCnt"></p></div>
+  <p class="legend">HSK 3.0 대강의 1~2급 손글씨 목록이에요. 공책에 세 번 써 보고 안 보고 쓸 수 있으면 눌러서 표시하세요.</p>
+  <div class="wgrid" id="wgrid"></div>
+</section>
+</main>
+
+<style>
+.foot{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+.foot a{color:inherit}
+</style>
+<footer class="foot">
+  <p>단어·한자 목록: 新版HSK考试大纲 (2025년 11월, 中外语言交流合作中心) 1~2급 전체. 공식 대강에서 추출한 <a href="https://github.com/harukicoder/hsk30">hsk30 데이터</a> 사용. 한국어 뜻은 학습용으로 붙인 것이라 공식 번역이 아니에요. 발음은 Microsoft 중국어 신경망 음성(Xiaoxiao)으로 미리 만든 녹음이에요. 경성으로 읽어야 하는 过·着 두 단어만 오픈소스 음성 모델(sherpa-onnx Matcha)로 만들었어요. 한자 풀이의 글자 구성은 <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> 데이터를 참고해 외우기 쉽게 단순화한 것이라, 학계의 어원 설명과 다를 수 있어요. 진도는 이 브라우저에만 저장돼요.</p>
+</footer>
+
+<style>
+.ls{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column}
+.ls.on{display:flex}
+.lbar{display:flex;align-items:center;gap:12px;padding:14px max(4vw,16px);max-width:760px;width:100%;margin:0 auto}
+.x{width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--mute)}
+.prog{flex:1;height:14px;border-radius:10px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--jade);border-radius:10px;transition:width .3s}
+.lbody{flex:1;overflow-y:auto;padding:8px max(4vw,16px) 24px}
+.lin{max-width:640px;margin:0 auto}
+.lin h2{font-size:22px;margin:8px 0 16px}
+.cells{display:flex;gap:6px;justify-content:center;margin:6px 0 14px;flex-wrap:wrap}
+.cells .sq{width:min(30vw,120px);height:min(30vw,120px);font-size:min(19vw,76px);box-shadow:none}
+.cells.sm .sq{width:min(22vw,92px);height:min(22vw,92px);font-size:min(14vw,56px)}
+.card{text-align:center}
+.card .py{font-size:28px;font-weight:700}
+.card .ko{font-size:22px;font-weight:700;margin:6px 0 2px}
+.card .pos{color:var(--mute);font-size:14px}
+.new{display:inline-block;background:var(--gold);color:#2a1d00;font-weight:700;font-size:13px;border-radius:8px;padding:2px 10px;margin-bottom:6px}
+.big-spk{width:72px;height:72px;border-radius:20px;border:0;background:var(--t4);color:#fff;display:grid;place-items:center;margin:6px auto 12px;box-shadow:0 4px 0 color-mix(in srgb,var(--t4) 55%,#000)}
+.big-spk svg{width:34px;height:34px}
+.prompt{text-align:center;margin-bottom:18px}
+.prompt .ko{font-size:26px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:var(--card);padding:14px 10px;min-height:64px;font-size:18px;text-align:center}
+.opt.hz{font-size:30px}
+.opt.py{font-size:20px}
+.opt.sel{border-color:var(--t4);background:color-mix(in srgb,var(--t4) 10%,var(--card))}
+.opt.ok{border-color:var(--jade);background:var(--jadebg)}
+.opt.no{border-color:var(--red);background:var(--errbg)}
+.opt kbd{display:block;font:12px/1 "IBM Plex Sans KR",sans-serif;color:var(--mute);margin-bottom:4px}
+.lfoot{border-top:2px solid var(--line);padding:14px max(4vw,16px) max(14px,env(safe-area-inset-bottom))}
+.lfoot.ok{background:var(--jadebg);border-color:transparent}
+.lfoot.no{background:var(--errbg);border-color:transparent}
+.lf-in{max-width:640px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fb{font-size:15px}
+.fb b{display:block;font-size:19px}
+.lfoot.ok .fb b{color:var(--jade)}.lfoot.no .fb b{color:var(--red)}
+.lfoot .btn{min-width:150px;margin-left:auto}
+.done-box{text-align:center;padding-top:6vh}
+.done-box .score{display:flex;gap:12px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+.done-box .score div{border:2px solid var(--line);border-radius:16px;padding:10px 18px;min-width:120px}
+.done-box .score b{display:block;font-size:28px}
+</style>
+<div class="ls" id="ls" role="dialog" aria-modal="true" aria-label="레슨">
+  <div class="lbar"><button class="x" id="lx" aria-label="레슨 닫기">×</button><div class="prog"><i id="lp"></i></div></div>
+  <div class="lbody"><div class="lin" id="lb"></div></div>
+  <div class="lfoot" id="lf"><div class="lf-in"><div class="fb" id="fb"></div><button class="btn" id="lgo">계속</button></div></div>
+</div>
+<script type="application/json" id="data">{"w":[[1,1,"爱","ài",[["ài",4]],"动","사랑하다, 좋아하다"],[2,1,"八","bā",[["bā",1]],"数","8, 여덟"],[3,1,"爸爸","bàba",[["bà",4],["ba",5]],"名","아빠"],[4,1,"吧","ba",[["ba",5]],"助","~하자, ~지? (권유·추측)"],[5,1,"白天","báitiān",[["bái",2],["tiān",1]],"名","낮, 대낮"],[6,1,"百","bǎi",[["bǎi",3]],"数","100, 백"],[7,1,"半","bàn",[["bàn",4]],"数、（副）","절반, 반"],[8,1,"包子","bāozi",[["bāo",1],["zi",5]],"名","(소 든) 찐빵, 바오쯔"],[9,1,"杯子","bēizi",[["bēi",1],["zi",5]],"名","컵, 잔"],[10,1,"本","běn",[["běn",3]],"量","권 (책을 세는 단위)"],[11,1,"边","biān",[["biān",1]],"名、后缀","쪽, 측, 가장자리"],[12,1,"病","bìng",[["bìng",4]],"名、动","병, 병나다"],[13,1,"不","bù",[["bù",4]],"副","아니다, 안 (부정)"],[14,1,"不客气","bú kèqi",[["bú",2],["kè",4],["qi",5]],"","천만에요"],[15,1,"不要","búyào",[["bú",2],["yào",4]],"副","~하지 마라, 필요 없다"],[16,1,"菜","cài",[["cài",4]],"名","요리, 반찬, 채소"],[17,1,"茶","chá",[["chá",2]],"名","차 (마시는 차)"],[18,1,"唱","chàng",[["chàng",4]],"动","노래하다"],[19,1,"超市","chāoshì",[["chāo",1],["shì",4]],"名","슈퍼마켓"],[20,1,"车","chē",[["chē",1]],"名","차, 자동차"],[21,1,"吃","chī",[["chī",1]],"动","먹다"],[22,1,"出租车","chūzūchē",[["chū",1],["zū",1],["chē",1]],"名","택시"],[23,1,"穿","chuān",[["chuān",1]],"动","(옷을) 입다, (신발을) 신다"],[24,1,"打电话","dǎ diànhuà",[["dǎ",3],["diàn",4],["huà",4]],"","전화하다"],[25,1,"大","dà",[["dà",4]],"形","크다"],[26,1,"大家","dàjiā",[["dà",4],["jiā",1]],"代","모두, 여러분"],[27,1,"大学","dàxué",[["dà",4],["xué",2]],"名","대학"],[28,1,"大学生","dàxuéshēng",[["dà",4],["xué",2],["shēng",1]],"名","대학생"],[29,1,"到","dào",[["dào",4]],"动","도착하다, ~까지"],[30,1,"的","de",[["de",5]],"助","~의"],[31,1,"弟弟","dìdi",[["dì",4],["di",5]],"名","남동생"],[32,1,"第","dì",[["dì",4]],"前缀","제 (순서: 第一 첫째)"],[33,1,"点","diǎn",[["diǎn",3]],"量、（名）","시 (시각)"],[34,1,"电话","diànhuà",[["diàn",4],["huà",4]],"名","전화"],[35,1,"电脑","diànnǎo",[["diàn",4],["nǎo",3]],"名","컴퓨터"],[36,1,"电视","diànshì",[["diàn",4],["shì",4]],"名","텔레비전"],[37,1,"电影","diànyǐng",[["diàn",4],["yǐng",3]],"名","영화"],[38,1,"电影院","diànyǐngyuàn",[["diàn",4],["yǐng",3],["yuàn",4]],"名","영화관"],[39,1,"店","diàn",[["diàn",4]],"名","가게, 상점"],[40,1,"东西","dōngxi",[["dōng",1],["xi",5]],"名","물건"],[41,1,"都","dōu",[["dōu",1]],"副","모두, 다"],[42,1,"读","dú",[["dú",2]],"动","읽다, 공부하다"],[43,1,"读书","dúshū",[["dú",2],["shū",1]],"动","책을 읽다, 공부하다"],[44,1,"对","duì",[["duì",4]],"形、介、（动、量）","맞다, ~에게, ~에 대해"],[45,1,"对不起","duìbuqǐ",[["duì",4],["bu",5],["qǐ",3]],"动","미안합니다"],[46,1,"多","duō",[["duō",1]],"形、动、代、（数、副）","많다, 얼마나"],[47,1,"多少","duōshao",[["duō",1],["shao",5]],"代","얼마, 몇"],[48,1,"儿子","érzi",[["ér",2],["zi",5]],"名","아들"],[49,1,"二","èr",[["èr",4]],"数","2, 둘"],[50,1,"饭","fàn",[["fàn",4]],"名","밥, 식사"],[51,1,"饭店","fàndiàn",[["fàn",4],["diàn",4]],"名","호텔, 식당"],[52,1,"房间","fángjiān",[["fáng",2],["jiān",1]],"名","방"],[53,1,"飞机","fēijī",[["fēi",1],["jī",1]],"名","비행기"],[54,1,"非常","fēicháng",[["fēi",1],["cháng",2]],"副","매우, 아주"],[55,1,"分","fēn",[["fēn",1]],"量、（动、名）","분 (시간·돈 단위), 나누다"],[56,1,"分钟","fēnzhōng",[["fēn",1],["zhōng",1]],"量","분 (시간), 분간"],[57,1,"高兴","gāoxìng",[["gāo",1],["xìng",4]],"形","기쁘다"],[58,1,"哥哥","gēge",[["gē",1],["ge",5]],"名","형, 오빠"],[59,1,"歌","gē",[["gē",1]],"名","노래"],[60,1,"个","gè",[["gè",4]],"量","개, 명 (가장 흔한 양사)"],[61,1,"给","gěi",[["gěi",3]],"动、（介）","주다, ~에게"],[62,1,"工作","gōngzuò",[["gōng",1],["zuò",4]],"动、名","일하다, 일"],[63,1,"公司","gōngsī",[["gōng",1],["sī",1]],"名","회사"],[64,1,"狗","gǒu",[["gǒu",3]],"名","개 (동물)"],[65,1,"贵","guì",[["guì",4]],"形","비싸다"],[66,1,"国","guó",[["guó",2]],"名","나라"],[67,1,"还","hái",[["hái",2]],"副","아직, 또, 여전히"],[68,1,"孩子","háizi",[["hái",2],["zi",5]],"名","아이"],[69,1,"汉语","Hànyǔ",[["Hàn",4],["yǔ",3]],"名","중국어"],[70,1,"汉字","Hànzì",[["Hàn",4],["zì",4]],"名","한자"],[71,1,"好","hǎo",[["hǎo",3]],"形、（副）、（动）","좋다"],[72,1,"好吃","hǎochī",[["hǎo",3],["chī",1]],"形","맛있다"],[73,1,"好看","hǎokàn",[["hǎo",3],["kàn",4]],"形","예쁘다, 보기 좋다, 재미있다"],[74,1,"好听","hǎotīng",[["hǎo",3],["tīng",1]],"形","듣기 좋다"],[75,1,"好玩儿","hǎowánr",[["hǎo",3],["wán",2],["r",5]],"形","재미있다, 놀기 좋다"],[76,1,"号","hào",[["hào",4]],"名、量","일 (날짜), 번호"],[77,1,"喝","hē",[["hē",1]],"动","마시다"],[78,1,"和","hé",[["hé",2]],"介、连","~와, ~과"],[79,1,"很","hěn",[["hěn",3]],"副","매우, 아주"],[80,1,"后","hòu",[["hòu",4]],"名","뒤, 후"],[81,1,"回","huí",[["huí",2]],"动、（量）","돌아가다, 돌아오다"],[82,1,"会","huì",[["huì",4]],"动","~할 줄 알다, ~할 것이다"],[83,1,"火车","huǒchē",[["huǒ",3],["chē",1]],"名","기차"],[84,1,"鸡蛋","jīdàn",[["jī",1],["dàn",4]],"名","달걀"],[85,1,"几","jǐ",[["jǐ",3]],"代、数","몇"],[86,1,"家","jiā",[["jiā",1]],"名、量、（后缀）","집, 가정"],[87,1,"家人","jiārén",[["jiā",1],["rén",2]],"名","가족"],[88,1,"见","jiàn",[["jiàn",4]],"动","보다, 만나다"],[89,1,"件","jiàn",[["jiàn",4]],"量","벌, 건 (옷·일 세는 단위)"],[90,1,"饺子","jiǎozi",[["jiǎo",3],["zi",5]],"名","만두, 자오쯔"],[91,1,"叫","jiào",[["jiào",4]],"动、（介）","부르다, ~라고 하다"],[92,1,"姐姐","jiějie",[["jiě",3],["jie",5]],"名","누나, 언니"],[93,1,"今年","jīnnián",[["jīn",1],["nián",2]],"名","올해"],[94,1,"今天","jīntiān",[["jīn",1],["tiān",1]],"名","오늘"],[95,1,"九","jiǔ",[["jiǔ",3]],"数","9, 아홉"],[96,1,"觉得","juéde",[["jué",2],["de",5]],"动","~라고 생각하다, 느끼다"],[97,1,"开","kāi",[["kāi",1]],"动","열다, (차를) 운전하다"],[98,1,"开车","kāichē",[["kāi",1],["chē",1]],"动","운전하다"],[99,1,"看","kàn",[["kàn",4]],"动","보다"],[100,1,"看病","kànbìng",[["kàn",4],["bìng",4]],"动","진찰하다, 진료받다"],[101,1,"看见","kànjiàn",[["kàn",4],["jiàn",4]],"动","보이다, 보다"],[102,1,"可以","kěyǐ",[["kě",3],["yǐ",3]],"动、形","~해도 된다, ~할 수 있다"],[103,1,"课","kè",[["kè",4]],"名","수업, 과"],[104,1,"口","kǒu",[["kǒu",3]],"名、量","입, 식구 (가족 세는 단위)"],[105,1,"块","kuài",[["kuài",4]],"量","위안 (돈), 덩어리"],[106,1,"来","lái",[["lái",2]],"动","오다"],[107,1,"老师","lǎoshī",[["lǎo",3],["shī",1]],"名","선생님"],[108,1,"了","le",[["le",5]],"助","~했다 (완료·변화)"],[109,1,"冷","lěng",[["lěng",3]],"形","춥다"],[110,1,"里","lǐ",[["lǐ",3]],"名","안, 속"],[111,1,"两","liǎng",[["liǎng",3]],"数","2, 둘 (양사 앞)"],[112,1,"零","líng",[["líng",2]],"数","0, 영"],[113,1,"六","liù",[["liù",4]],"数","6, 여섯"],[114,1,"妈妈","māma",[["mā",1],["ma",5]],"名","엄마"],[115,1,"吗","ma",[["ma",5]],"助","~니? (의문)"],[116,1,"买","mǎi",[["mǎi",3]],"动","사다"],[117,1,"卖","mài",[["mài",4]],"动","팔다"],[118,1,"忙","máng",[["máng",2]],"形、动","바쁘다"],[119,1,"猫","māo",[["māo",1]],"名","고양이"],[120,1,"没关系","méi guānxi",[["méi",2],["guān",1],["xi",5]],"","괜찮아요"],[121,1,"没事","méishì",[["méi",2],["shì",4]],"动","괜찮다, 별일 없다"],[122,1,"没有","méiyǒu",[["méi",2],["yǒu",3]],"动、副","없다, ~하지 않았다"],[123,1,"妹妹","mèimei",[["mèi",4],["mei",5]],"名","여동생"],[124,1,"们","men",[["men",5]],"后缀","~들 (복수)"],[125,1,"米饭","mǐfàn",[["mǐ",3],["fàn",4]],"名","쌀밥"],[126,1,"面包","miànbāo",[["miàn",4],["bāo",1]],"名","빵"],[127,1,"面条儿","miàntiáor",[["miàn",4],["tiáo",2],["r",5]],"名","국수"],[128,1,"名字","míngzi",[["míng",2],["zi",5]],"名","이름"],[129,1,"明年","míngnián",[["míng",2],["nián",2]],"名","내년"],[130,1,"明天","míngtiān",[["míng",2],["tiān",1]],"名","내일"],[131,1,"哪","nǎ",[["nǎ",3]],"代","어느"],[132,1,"哪个","nǎge",[["nǎ",3],["ge",5]],"代","어느 것"],[133,1,"哪里","nǎlǐ",[["nǎ",3],["lǐ",3]],"代","어디"],[134,1,"哪儿","nǎr",[["nǎ",3],["r",5]],"代","어디"],[135,1,"哪些","nǎxiē",[["nǎ",3],["xiē",1]],"代","어느 것들"],[136,1,"那","nà",[["nà",4]],"代、（连）","그, 저"],[137,1,"那边","nàbiān",[["nà",4],["biān",1]],"代","그쪽, 저쪽"],[138,1,"那个","nàge",[["nà",4],["ge",5]],"代","그것, 저것"],[139,1,"那里","nàlǐ",[["nà",4],["lǐ",3]],"代","거기, 저기"],[140,1,"那儿","nàr",[["nà",4],["r",5]],"代","거기, 저기"],[141,1,"那些","nàxiē",[["nà",4],["xiē",1]],"代","그것들, 저것들"],[142,1,"男","nán",[["nán",2]],"形","남자, 남성의"],[143,1,"男朋友","nánpéngyou",[["nán",2],["péng",2],["you",5]],"名","남자친구"],[144,1,"呢","ne",[["ne",5]],"助","~는? (의문·진행)"],[145,1,"能","néng",[["néng",2]],"动","~할 수 있다"],[146,1,"你","nǐ",[["nǐ",3]],"代","너, 당신"],[147,1,"你好","nǐ hǎo",[["nǐ",3],["hǎo",3]],"","안녕하세요"],[148,1,"你们","nǐmen",[["nǐ",3],["men",5]],"代","너희들, 당신들"],[149,1,"年","nián",[["nián",2]],"名、量","해, 년"],[150,1,"您","nín",[["nín",2]],"代","당신 (존칭)"],[151,1,"牛奶","niúnǎi",[["niú",2],["nǎi",3]],"名","우유"],[152,1,"女","nǚ",[["nǚ",3]],"形","여자, 여성의"],[153,1,"女儿","nǚ'ér",[["nǚ",3],["ér",2]],"名","딸"],[154,1,"女朋友","nǚpéngyou",[["nǚ",3],["péng",2],["you",5]],"名","여자친구"],[155,1,"女士","nǚshì",[["nǚ",3],["shì",4]],"名","여사, ~씨 (여성 존칭)"],[156,1,"朋友","péngyou",[["péng",2],["you",5]],"名","친구"],[157,1,"便宜","piányi",[["pián",2],["yi",5]],"形","싸다"],[158,1,"漂亮","piàoliang",[["piào",4],["liang",5]],"形","예쁘다"],[159,1,"苹果","píngguǒ",[["píng",2],["guǒ",3]],"名","사과"],[160,1,"七","qī",[["qī",1]],"数","7, 일곱"],[161,1,"起床","qǐchuáng",[["qǐ",3],["chuáng",2]],"动","일어나다 (기상)"],[162,1,"千","qiān",[["qiān",1]],"数","1000, 천"],[163,1,"前","qián",[["qián",2]],"名","앞, 전"],[164,1,"钱","qián",[["qián",2]],"名","돈"],[165,1,"请","qǐng",[["qǐng",3]],"动","청하다, ~해 주세요"],[166,1,"请问","qǐngwèn",[["qǐng",3],["wèn",4]],"动","실례지만, 말씀 좀 묻겠습니다"],[167,1,"去","qù",[["qù",4]],"动","가다"],[168,1,"去年","qùnián",[["qù",4],["nián",2]],"名","작년"],[169,1,"热","rè",[["rè",4]],"形","덥다, 뜨겁다"],[170,1,"人","rén",[["rén",2]],"名","사람"],[171,1,"认识","rènshi",[["rèn",4],["shi",5]],"动","알다 (사람·글자를)"],[172,1,"日","rì",[["rì",4]],"量、（名）","일, 날"],[173,1,"三","sān",[["sān",1]],"数","3, 셋"],[174,1,"商店","shāngdiàn",[["shāng",1],["diàn",4]],"名","상점, 가게"],[175,1,"上","shàng",[["shàng",4]],"名、动","위, 오르다, 지난 (上个月)"],[176,1,"上班","shàngbān",[["shàng",4],["bān",1]],"动","출근하다"],[177,1,"上课","shàngkè",[["shàng",4],["kè",4]],"动","수업하다, 수업을 듣다"],[178,1,"上午","shàngwǔ",[["shàng",4],["wǔ",3]],"名","오전"],[179,1,"上学","shàngxué",[["shàng",4],["xué",2]],"动","학교에 다니다, 등교하다"],[180,1,"少","shǎo",[["shǎo",3]],"形、动","적다"],[181,1,"谁","shéi/shuí",[["shéi",2]],"代","누구"],[182,1,"什么","shénme",[["shén",2],["me",5]],"代","무엇, 무슨"],[183,1,"生病","shēngbìng",[["shēng",1],["bìng",4]],"动","병나다, 아프다"],[184,1,"十","shí",[["shí",2]],"数","10, 열"],[185,1,"时候","shíhou",[["shí",2],["hou",5]],"名","때"],[186,1,"时间","shíjiān",[["shí",2],["jiān",1]],"名","시간"],[187,1,"事","shì",[["shì",4]],"名","일, 사건"],[188,1,"是","shì",[["shì",4]],"动","~이다"],[189,1,"手机","shǒujī",[["shǒu",3],["jī",1]],"名","휴대폰"],[190,1,"书","shū",[["shū",1]],"名","책"],[191,1,"书店","shūdiàn",[["shū",1],["diàn",4]],"名","서점"],[192,1,"水","shuǐ",[["shuǐ",3]],"名","물"],[193,1,"水果","shuǐguǒ",[["shuǐ",3],["guǒ",3]],"名","과일"],[194,1,"睡","shuì",[["shuì",4]],"动","자다"],[195,1,"睡觉","shuìjiào",[["shuì",4],["jiào",4]],"动","잠자다"],[196,1,"说","shuō",[["shuō",1]],"动","말하다"],[197,1,"说话","shuōhuà",[["shuō",1],["huà",4]],"动","말하다, 이야기하다"],[198,1,"四","sì",[["sì",4]],"数","4, 넷"],[199,1,"岁","suì",[["suì",4]],"量","살, 세 (나이)"],[200,1,"他","tā",[["tā",1]],"代","그 (남자)"],[201,1,"他们","tāmen",[["tā",1],["men",5]],"代","그들"],[202,1,"它","tā",[["tā",1]],"代","그것 (사물·동물)"],[203,1,"它们","tāmen",[["tā",1],["men",5]],"代","그것들"],[204,1,"她","tā",[["tā",1]],"代","그녀"],[205,1,"她们","tāmen",[["tā",1],["men",5]],"代","그녀들"],[206,1,"太","tài",[["tài",4]],"副","너무, 매우"],[207,1,"天","tiān",[["tiān",1]],"名、量","하늘, 날, 일"],[208,1,"天气","tiānqì",[["tiān",1],["qì",4]],"名","날씨"],[209,1,"听","tīng",[["tīng",1]],"动","듣다"],[210,1,"听见","tīngjiàn",[["tīng",1],["jiàn",4]],"动","들리다, 듣다"],[211,1,"同学","tóngxué",[["tóng",2],["xué",2]],"名","학우, 반 친구"],[212,1,"外","wài",[["wài",4]],"名","밖, 바깥"],[213,1,"外边","wàibian",[["wài",4],["bian",5]],"名","바깥, 밖"],[214,1,"玩","wán",[["wán",2]],"动","놀다"],[215,1,"晚","wǎn",[["wǎn",3]],"形","늦다"],[216,1,"晚饭","wǎnfàn",[["wǎn",3],["fàn",4]],"名","저녁밥"],[217,1,"晚上","wǎnshang",[["wǎn",3],["shang",5]],"名","저녁, 밤"],[218,1,"喂","wèi",[["wèi",4]],"叹","여보세요"],[219,1,"问","wèn",[["wèn",4]],"动","묻다, 질문하다"],[220,1,"问题","wèntí",[["wèn",4],["tí",2]],"名","문제, 질문"],[221,1,"我","wǒ",[["wǒ",3]],"代","나, 저"],[222,1,"我们","wǒmen",[["wǒ",3],["men",5]],"代","우리"],[223,1,"五","wǔ",[["wǔ",3]],"数","5, 다섯"],[224,1,"午饭","wǔfàn",[["wǔ",3],["fàn",4]],"名","점심밥"],[225,1,"喜欢","xǐhuan",[["xǐ",3],["huan",5]],"动","좋아하다"],[226,1,"下","xià",[["xià",4]],"名、动、量","아래, 내리다, 다음 (下个月)"],[227,1,"下班","xiàbān",[["xià",4],["bān",1]],"动","퇴근하다"],[228,1,"下课","xiàkè",[["xià",4],["kè",4]],"动","수업이 끝나다"],[229,1,"下午","xiàwǔ",[["xià",4],["wǔ",3]],"名","오후"],[230,1,"下雨","xià yǔ",[["xià",4],["yǔ",3]],"","비가 오다"],[231,1,"先生","xiānsheng",[["xiān",1],["sheng",5]],"名","선생, ~씨 (남성 존칭), 남편"],[232,1,"现在","xiànzài",[["xiàn",4],["zài",4]],"名","지금, 현재"],[233,1,"想","xiǎng",[["xiǎng",3]],"动","생각하다, ~하고 싶다, 그리워하다"],[234,1,"小","xiǎo",[["xiǎo",3]],"形、前缀","작다, 어리다"],[235,1,"小朋友","xiǎopéngyǒu",[["xiǎo",3],["péng",2],["yǒu",3]],"名","어린이, 꼬마"],[236,1,"小时","xiǎoshí",[["xiǎo",3],["shí",2]],"名","시간 (60분)"],[237,1,"小学","xiǎoxué",[["xiǎo",3],["xué",2]],"名","초등학교"],[238,1,"小学生","xiǎoxuéshēng",[["xiǎo",3],["xué",2],["shēng",1]],"名","초등학생"],[239,1,"些","xiē",[["xiē",1]],"量","몇몇, 약간"],[240,1,"写","xiě",[["xiě",3]],"动","쓰다 (글씨를)"],[241,1,"谢谢","xièxie",[["xiè",4],["xie",5]],"动","고맙습니다"],[242,1,"新","xīn",[["xīn",1]],"形","새롭다"],[243,1,"星期","xīngqī",[["xīng",1],["qī",1]],"名","주, 요일"],[244,1,"星期日","xīngqīrì",[["xīng",1],["qī",1],["rì",4]],"名","일요일"],[245,1,"星期天","xīngqītiān",[["xīng",1],["qī",1],["tiān",1]],"名","일요일"],[246,1,"休息","xiūxi",[["xiū",1],["xi",5]],"动","쉬다, 휴식하다"],[247,1,"学","xué",[["xué",2]],"动","배우다"],[248,1,"学生","xuéshēng",[["xué",2],["shēng",1]],"名","학생"],[249,1,"学习","xuéxí",[["xué",2],["xí",2]],"动","공부하다, 학습하다"],[250,1,"学校","xuéxiào",[["xué",2],["xiào",4]],"名","학교"],[251,1,"雪","xuě",[["xuě",3]],"名","눈 (날씨)"],[252,1,"要","yào",[["yào",4]],"动","원하다, ~하려고 하다, 필요하다"],[253,1,"也","yě",[["yě",3]],"副","~도, 역시"],[254,1,"一","yī",[["yī",1]],"数","1, 하나"],[255,1,"一半","yíbàn",[["yí",2],["bàn",4]],"数","절반"],[256,1,"一点儿","yìdiǎnr",[["yì",4],["diǎn",3],["r",5]],"数量","조금, 약간"],[257,1,"一下","yíxià",[["yí",2],["xià",4]],"数量、（副）","좀 ~하다, 한번"],[258,1,"一些","yìxiē",[["yì",4],["xiē",1]],"数量","약간, 몇몇"],[259,1,"衣服","yīfu",[["yī",1],["fu",5]],"名","옷"],[260,1,"医生","yīshēng",[["yī",1],["shēng",1]],"名","의사"],[261,1,"医院","yīyuàn",[["yī",1],["yuàn",4]],"名","병원"],[262,1,"椅子","yǐzi",[["yǐ",3],["zi",5]],"名","의자"],[263,1,"有","yǒu",[["yǒu",3]],"动","있다, 가지고 있다"],[264,1,"有的","yǒude",[["yǒu",3],["de",5]],"代","어떤 것, 어떤 사람"],[265,1,"有点儿","yǒudiǎnr",[["yǒu",3],["diǎn",3],["r",5]],"副","조금, 약간 (주로 불만)"],[266,1,"有些","yǒuxiē",[["yǒu",3],["xiē",1]],"代、（副）","어떤, 일부"],[267,1,"雨","yǔ",[["yǔ",3]],"名","비"],[268,1,"元","yuán",[["yuán",2]],"量","위안 (중국 화폐 단위)"],[269,1,"月","yuè",[["yuè",4]],"名","달, 월"],[270,1,"再","zài",[["zài",4]],"副","다시, 또"],[271,1,"再见","zàijiàn",[["zài",4],["jiàn",4]],"动","안녕히 가세요, 또 봐요"],[272,1,"在","zài",[["zài",4]],"动、介、副","~에 있다, ~에서, ~하고 있는 중"],[273,1,"早","zǎo",[["zǎo",3]],"形","이르다, 일찍"],[274,1,"早饭","zǎofàn",[["zǎo",3],["fàn",4]],"名","아침밥"],[275,1,"早上","zǎoshang",[["zǎo",3],["shang",5]],"名","아침"],[276,1,"怎么","zěnme",[["zěn",3],["me",5]],"代","어떻게, 왜"],[277,1,"怎么样","zěnmeyàng",[["zěn",3],["me",5],["yàng",4]],"代","어때, 어떠하다"],[278,1,"找","zhǎo",[["zhǎo",3]],"动","찾다"],[279,1,"这","zhè",[["zhè",4]],"代","이, 이것"],[280,1,"这边","zhèbiān",[["zhè",4],["biān",1]],"代","이쪽"],[281,1,"这个","zhège",[["zhè",4],["ge",5]],"代","이것"],[282,1,"这里","zhèlǐ",[["zhè",4],["lǐ",3]],"代","여기"],[283,1,"这儿","zhèr",[["zhè",4],["r",5]],"代","여기"],[284,1,"这些","zhèxiē",[["zhè",4],["xiē",1]],"代","이것들"],[285,1,"真","zhēn",[["zhēn",1]],"副、（形）","정말, 진짜"],[286,1,"正在","zhèngzài",[["zhèng",4],["zài",4]],"副","지금 ~하고 있다"],[287,1,"只","zhī",[["zhī",1]],"量","마리 (동물 세는 단위)"],[288,1,"知道","zhīdào",[["zhī",1],["dào",4]],"动","알다"],[289,1,"中国","Zhōngguó",[["Zhōng",1],["guó",2]],"名","중국"],[290,1,"中文","Zhōngwén",[["Zhōng",1],["wén",2]],"名","중국어"],[291,1,"中午","zhōngwǔ",[["zhōng",1],["wǔ",3]],"名","정오, 점심때"],[292,1,"中学","zhōngxué",[["zhōng",1],["xué",2]],"名","중학교 (중·고등학교)"],[293,1,"中学生","zhōngxuéshēng",[["zhōng",1],["xué",2],["shēng",1]],"名","중고등학생"],[294,1,"住","zhù",[["zhù",4]],"动","살다, 묵다"],[295,1,"桌子","zhuōzi",[["zhuō",1],["zi",5]],"名","탁자, 책상"],[296,1,"字","zì",[["zì",4]],"名","글자"],[297,1,"昨天","zuótiān",[["zuó",2],["tiān",1]],"名","어제"],[298,1,"坐","zuò",[["zuò",4]],"动","앉다, (교통수단을) 타다"],[299,1,"做","zuò",[["zuò",4]],"动","하다, 만들다"],[300,1,"做饭","zuò fàn",[["zuò",4],["fàn",4]],"","밥을 하다, 요리하다"],[301,2,"啊","a",[["a",5]],"助","아!, ~요 (어기조사)"],[302,2,"爱好","àihào",[["ài",4],["hào",4]],"动、名","취미, 좋아하다"],[303,2,"白色","báisè",[["bái",2],["sè",4]],"名","흰색"],[304,2,"班","bān",[["bān",1]],"名、（量）","반 (학급), 근무조"],[305,2,"帮","bāng",[["bāng",1]],"动","돕다"],[306,2,"帮忙","bāngmáng",[["bāng",1],["máng",2]],"动","돕다, 일손을 거들다"],[307,2,"包","bāo",[["bāo",1]],"动、名、量","싸다, 가방, 봉지"],[308,2,"本子","běnzi",[["běn",3],["zi",5]],"名","공책"],[309,2,"比","bǐ",[["bǐ",3]],"动、介","~보다, 비교하다"],[310,2,"笔","bǐ",[["bǐ",3]],"名、（量）","펜, 붓"],[311,2,"别","bié",[["bié",2]],"副","~하지 마라"],[312,2,"不错","búcuò",[["bú",2],["cuò",4]],"形","괜찮다, 좋다"],[313,2,"不好意思","bù hǎoyìsi",[["bù",4],["hǎo",3],["yì",4],["si",5]],"","죄송합니다, 쑥스럽다"],[314,2,"长","cháng",[["cháng",2]],"形","길다"],[315,2,"车站","chēzhàn",[["chē",1],["zhàn",4]],"名","정류장, 역"],[316,2,"出","chū",[["chū",1]],"动","나가다, 나오다"],[317,2,"出国","chūguó",[["chū",1],["guó",2]],"动","출국하다, 외국에 가다"],[318,2,"出来","chūlái",[["chū",1],["lái",2]],"动","나오다"],[319,2,"出门","chūmén",[["chū",1],["mén",2]],"动","외출하다"],[320,2,"出去","chūqù",[["chū",1],["qù",4]],"动","나가다"],[321,2,"床","chuáng",[["chuáng",2]],"名","침대"],[322,2,"词","cí",[["cí",2]],"名","단어, 말"],[323,2,"次","cì",[["cì",4]],"量、（形）","번, 차례"],[324,2,"从","cóng",[["cóng",2]],"介、（副）","~부터, ~에서"],[325,2,"从小","cóngxiǎo",[["cóng",2],["xiǎo",3]],"副","어릴 때부터"],[326,2,"错","cuò",[["cuò",4]],"形","틀리다, 잘못"],[327,2,"打","dǎ",[["dǎ",3]],"动","치다, (전화를) 걸다, (운동을) 하다"],[328,2,"打车","dǎchē",[["dǎ",3],["chē",1]],"动","택시를 타다"],[329,2,"打开","dǎkāi",[["dǎ",3],["kāi",1]],"动","열다, 켜다"],[330,2,"但","dàn",[["dàn",4]],"连、（副）","그러나, 하지만"],[331,2,"但是","dànshì",[["dàn",4],["shì",4]],"连","그러나, 하지만"],[332,2,"地","de",[["de",5]],"助","~하게 (부사어 표지)"],[333,2,"得","de",[["de",5]],"助","~하는 정도가 (정도보어 표지)"],[334,2,"等","děng",[["děng",3]],"动、（介）","기다리다"],[335,2,"地铁","dìtiě",[["dì",4],["tiě",3]],"名","지하철"],[336,2,"点","diǎn",[["diǎn",3]],"动、（名、量）","주문하다, 켜다, 점"],[337,2,"懂","dǒng",[["dǒng",3]],"动","이해하다, 알다"],[338,2,"动","dòng",[["dòng",4]],"动","움직이다"],[339,2,"饭馆","fànguǎn",[["fàn",4],["guǎn",3]],"名","식당, 음식점"],[340,2,"飞","fēi",[["fēi",1]],"动","날다"],[341,2,"高","gāo",[["gāo",1]],"形、名","높다, 키가 크다"],[342,2,"高中","gāozhōng",[["gāo",1],["zhōng",1]],"名","고등학교"],[343,2,"告诉","gàosu",[["gào",4],["su",5]],"动","알리다, 말해 주다"],[344,2,"个子","gèzi",[["gè",4],["zi",5]],"名","키, 체격"],[345,2,"跟","gēn",[["gēn",1]],"介、连、（名、动）","~와, ~과, 따라가다"],[346,2,"公交车","gōngjiāochē",[["gōng",1],["jiāo",1],["chē",1]],"名","버스"],[347,2,"过","guò",[["guò",4]],"动","지나다, 건너다, 보내다 (생일 등)"],[348,2,"过来","guòlái",[["guò",4],["lái",2]],"动","다가오다, 건너오다"],[349,2,"过年","guònián",[["guò",4],["nián",2]],"动","설을 쇠다"],[350,2,"过去","guòqù",[["guò",4],["qù",4]],"动","지나가다"],[351,2,"过","guo",[["guo",5]],"助","~한 적 있다 (경험)"],[352,2,"还是","háishi",[["hái",2],["shi",5]],"副、连","아니면, 여전히, ~하는 편이 낫다"],[353,2,"黑色","hēisè",[["hēi",1],["sè",4]],"名","검은색"],[354,2,"红茶","hóngchá",[["hóng",2],["chá",2]],"名","홍차"],[355,2,"红色","hóngsè",[["hóng",2],["sè",4]],"名","빨간색"],[356,2,"后面","hòumiàn",[["hòu",4],["miàn",4]],"名","뒤, 뒤쪽"],[357,2,"花","huā",[["huā",1]],"动","(돈·시간을) 쓰다"],[358,2,"花","huā",[["huā",1]],"名、（形）","꽃"],[359,2,"画","huà",[["huà",4]],"动、名","그리다, 그림"],[360,2,"坏","huài",[["huài",4]],"形","나쁘다, 고장 나다"],[361,2,"回来","huílái",[["huí",2],["lái",2]],"动","돌아오다"],[362,2,"回去","huíqù",[["huí",2],["qù",4]],"动","돌아가다"],[363,2,"机场","jīchǎng",[["jī",1],["chǎng",3]],"名","공항"],[364,2,"机票","jīpiào",[["jī",1],["piào",4]],"名","비행기표"],[365,2,"记得","jìde",[["jì",4],["de",5]],"动","기억하다"],[366,2,"间","jiān",[["jiān",1]],"量、（名）","칸 (방 세는 단위)"],[367,2,"教","jiāo",[["jiāo",1]],"动","가르치다"],[368,2,"教室","jiàoshì",[["jiào",4],["shì",4]],"名","교실"],[369,2,"介绍","jièshào",[["jiè",4],["shào",4]],"动","소개하다"],[370,2,"进","jìn",[["jìn",4]],"动","들어가다, 들어오다"],[371,2,"进来","jìnlái",[["jìn",4],["lái",2]],"动","들어오다"],[372,2,"进去","jìnqù",[["jìn",4],["qù",4]],"动","들어가다"],[373,2,"近","jìn",[["jìn",4]],"形","가깝다"],[374,2,"经常","jīngcháng",[["jīng",1],["cháng",2]],"副","자주, 늘"],[375,2,"酒店","jiǔdiàn",[["jiǔ",3],["diàn",4]],"名","호텔"],[376,2,"就","jiù",[["jiù",4]],"副、（介）","곧, 바로, 바로 ~이다"],[377,2,"咖啡","kāfēi",[["kā",1],["fēi",1]],"名","커피"],[378,2,"开始","kāishǐ",[["kāi",1],["shǐ",3]],"动、名","시작하다, 처음"],[379,2,"开学","kāixué",[["kāi",1],["xué",2]],"动","개학하다"],[380,2,"考","kǎo",[["kǎo",3]],"动","시험 보다"],[381,2,"考试","kǎoshì",[["kǎo",3],["shì",4]],"动、名","시험, 시험을 치다"],[382,2,"可能","kěnéng",[["kě",3],["néng",2]],"形、名、动","아마, ~일지도 모른다, 가능성"],[383,2,"裤子","kùzi",[["kù",4],["zi",5]],"名","바지"],[384,2,"快","kuài",[["kuài",4]],"形、副","빠르다, 빨리"],[385,2,"快乐","kuàilè",[["kuài",4],["lè",4]],"形","즐겁다"],[386,2,"快要","kuàiyào",[["kuài",4],["yào",4]],"副","곧 ~하다"],[387,2,"篮球","lánqiú",[["lán",2],["qiú",2]],"名","농구"],[388,2,"累","lèi",[["lèi",4]],"形、动","피곤하다, 지치다"],[389,2,"离","lí",[["lí",2]],"动","~로부터 (거리), 떨어지다"],[390,2,"里面","lǐmiàn",[["lǐ",3],["miàn",4]],"名","안, 안쪽"],[391,2,"楼","lóu",[["lóu",2]],"名","건물, 층"],[392,2,"路","lù",[["lù",4]],"名","길"],[393,2,"路上","lùshang",[["lù",4],["shang",5]],"名","길에서, 도중"],[394,2,"旅游","lǚyóu",[["lǚ",3],["yóu",2]],"动","여행하다"],[395,2,"绿茶","lǜchá",[["lǜ",4],["chá",2]],"名","녹차"],[396,2,"绿色","lǜsè",[["lǜ",4],["sè",4]],"名、（形）","초록색"],[397,2,"慢","màn",[["màn",4]],"形","느리다"],[398,2,"没意思","méi yìsi",[["méi",2],["yì",4],["si",5]],"","재미없다"],[399,2,"每","měi",[["měi",3]],"代、（副）","매, 각, 마다"],[400,2,"门","mén",[["mén",2]],"名","문"],[401,2,"门口","ménkǒu",[["mén",2],["kǒu",3]],"名","입구, 문 앞"],[402,2,"门票","ménpiào",[["mén",2],["piào",4]],"名","입장권"],[403,2,"面","miàn",[["miàn",4]],"后缀、（动、名、量）","~쪽, 면 (방향 접미사)"],[404,2,"名","míng",[["míng",2]],"名、量","이름, 명 (사람 수)"],[405,2,"拿","ná",[["ná",2]],"动","잡다, 가지다"],[406,2,"那么","nàme",[["nà",4],["me",5]],"代、连","그렇게, 그러면"],[407,2,"那样","nàyàng",[["nà",4],["yàng",4]],"代","그렇게, 그런"],[408,2,"奶茶","nǎichá",[["nǎi",3],["chá",2]],"名","밀크티"],[409,2,"奶奶","nǎinai",[["nǎi",3],["nai",5]],"名","할머니 (친가)"],[410,2,"男孩儿","nánháir",[["nán",2],["hái",2],["r",5]],"名","남자아이"],[411,2,"鸟","niǎo",[["niǎo",3]],"名","새"],[412,2,"女孩儿","nǚháir",[["nǚ",3],["hái",2],["r",5]],"名","여자아이"],[413,2,"旁边","pángbiān",[["páng",2],["biān",1]],"名","옆"],[414,2,"跑","pǎo",[["pǎo",3]],"动","뛰다, 달리다"],[415,2,"跑步","pǎobù",[["pǎo",3],["bù",4]],"动","달리기하다"],[416,2,"票","piào",[["piào",4]],"名","표, 티켓"],[417,2,"妻子","qīzi",[["qī",1],["zi",5]],"名","아내"],[418,2,"起来","qǐlái",[["qǐ",3],["lái",2]],"动","일어나다, ~하기 시작하다"],[419,2,"前面","qiánmiàn",[["qián",2],["miàn",4]],"名","앞, 앞쪽"],[420,2,"晴","qíng",[["qíng",2]],"形","맑다"],[421,2,"球","qiú",[["qiú",2]],"名","공"],[422,2,"让","ràng",[["ràng",4]],"动、（介）","~하게 하다, 양보하다"],[423,2,"肉","ròu",[["ròu",4]],"名","고기"],[424,2,"商场","shāngchǎng",[["shāng",1],["chǎng",3]],"名","쇼핑몰, 백화점"],[425,2,"上来","shànglái",[["shàng",4],["lái",2]],"动","올라오다"],[426,2,"上面","shàngmiàn",[["shàng",4],["miàn",4]],"名","위, 위쪽"],[427,2,"上去","shàngqù",[["shàng",4],["qù",4]],"动","올라가다"],[428,2,"上网","shàngwǎng",[["shàng",4],["wǎng",3]],"动","인터넷을 하다"],[429,2,"身体","shēntǐ",[["shēn",1],["tǐ",3]],"名","몸, 건강"],[430,2,"生日","shēngrì",[["shēng",1],["rì",4]],"名","생일"],[431,2,"时","shí",[["shí",2]],"名、（量）","때, 시"],[432,2,"事情","shìqing",[["shì",4],["qing",5]],"名","일, 사건"],[433,2,"手","shǒu",[["shǒu",3]],"名","손"],[434,2,"手表","shǒubiǎo",[["shǒu",3],["biǎo",3]],"名","손목시계"],[435,2,"书包","shūbāo",[["shū",1],["bāo",1]],"名","책가방"],[436,2,"舒服","shūfu",[["shū",1],["fu",5]],"形","편안하다"],[437,2,"送","sòng",[["sòng",4]],"动","보내다, 선물하다, 배웅하다"],[438,2,"虽然","suīrán",[["suī",1],["rán",2]],"连","비록 ~지만"],[439,2,"所以","suǒyǐ",[["suǒ",3],["yǐ",3]],"连","그래서"],[440,2,"疼","téng",[["téng",2]],"形、（动）","아프다"],[441,2,"踢","tī",[["tī",1]],"动","(발로) 차다"],[442,2,"题","tí",[["tí",2]],"名","문제 (시험 문제)"],[443,2,"条","tiáo",[["tiáo",2]],"量、（名）","줄기 (길고 가는 것 세는 단위)"],[444,2,"跳舞","tiàowǔ",[["tiào",4],["wǔ",3]],"动","춤추다"],[445,2,"头","tóu",[["tóu",2]],"名、（量）、（形）","머리"],[446,2,"外国","wàiguó",[["wài",4],["guó",2]],"名","외국"],[447,2,"外面","wàimiàn",[["wài",4],["miàn",4]],"名","바깥, 밖"],[448,2,"完","wán",[["wán",2]],"动","끝나다, 다하다"],[449,2,"万","wàn",[["wàn",4]],"数","10000, 만"],[450,2,"网上","wǎngshang",[["wǎng",3],["shang",5]],"名","인터넷, 온라인"],[451,2,"往","wǎng",[["wǎng",3]],"动、介","~쪽으로, ~을 향해"],[452,2,"忘","wàng",[["wàng",4]],"动","잊다"],[453,2,"为什么","wèi shénme",[["wèi",4],["shén",2],["me",5]],"","왜"],[454,2,"位","wèi",[["wèi",4]],"量","분 (사람 세는 존칭 단위)"],[455,2,"希望","xīwàng",[["xī",1],["wàng",4]],"动","희망하다, 바라다"],[456,2,"洗","xǐ",[["xǐ",3]],"动","씻다, 빨다"],[457,2,"洗手间","xǐshǒujiān",[["xǐ",3],["shǒu",3],["jiān",1]],"名","화장실"],[458,2,"下来","xiàlái",[["xià",4],["lái",2]],"动","내려오다"],[459,2,"下面","xiàmiàn",[["xià",4],["miàn",4]],"名","아래, 아래쪽"],[460,2,"下去","xiàqù",[["xià",4],["qù",4]],"动","내려가다, 계속 ~해 나가다"],[461,2,"小孩儿","xiǎoháir",[["xiǎo",3],["hái",2],["r",5]],"名","어린아이"],[462,2,"小时候","xiǎoshíhou",[["xiǎo",3],["shí",2],["hou",5]],"名","어렸을 때"],[463,2,"笑","xiào",[["xiào",4]],"动","웃다"],[464,2,"姓","xìng",[["xìng",4]],"名、动","성 (성씨), 성이 ~이다"],[465,2,"姓名","xìngmíng",[["xìng",4],["míng",2]],"名","성명, 이름"],[466,2,"颜色","yánsè",[["yán",2],["sè",4]],"名","색, 색깔"],[467,2,"眼睛","yǎnjing",[["yǎn",3],["jing",5]],"名","눈 (신체)"],[468,2,"药","yào",[["yào",4]],"名","약"],[469,2,"药店","yàodiàn",[["yào",4],["diàn",4]],"名","약국"],[470,2,"爷爷","yéye",[["yé",2],["ye",5]],"名","할아버지 (친가)"],[471,2,"一会儿","yíhuìr",[["yí",2],["huì",4],["r",5]],"数量、（副）","잠시, 잠깐"],[472,2,"一起","yìqǐ",[["yì",4],["qǐ",3]],"副","함께, 같이"],[473,2,"已经","yǐjīng",[["yǐ",3],["jīng",1]],"副","이미, 벌써"],[474,2,"意思","yìsi",[["yì",4],["si",5]],"名","뜻, 의미"],[475,2,"因为","yīnwèi",[["yīn",1],["wèi",4]],"介、连","왜냐하면, ~때문에"],[476,2,"阴","yīn",[["yīn",1]],"形","흐리다"],[477,2,"游","yóu",[["yóu",2]],"动","헤엄치다"],[478,2,"游泳","yóuyǒng",[["yóu",2],["yǒng",3]],"动","수영하다"],[479,2,"有时","yǒushí",[["yǒu",3],["shí",2]],"副","때때로, 가끔"],[480,2,"有意思","yǒu yìsi",[["yǒu",3],["yì",4],["si",5]],"","재미있다"],[481,2,"右","yòu",[["yòu",4]],"名","오른쪽"],[482,2,"右边","yòubian",[["yòu",4],["bian",5]],"名","오른쪽"],[483,2,"鱼","yú",[["yú",2]],"名","물고기, 생선"],[484,2,"远","yuǎn",[["yuǎn",3]],"形","멀다"],[485,2,"运动","yùndòng",[["yùn",4],["dòng",4]],"动、名","운동하다, 운동"],[486,2,"站","zhàn",[["zhàn",4]],"名","역, 정류장"],[487,2,"丈夫","zhàngfu",[["zhàng",4],["fu",5]],"名","남편"],[488,2,"这么","zhème",[["zhè",4],["me",5]],"代","이렇게"],[489,2,"这样","zhèyàng",[["zhè",4],["yàng",4]],"代","이렇게, 이런"],[490,2,"着","zhe",[["zhe",5]],"助","~하고 있다, ~한 채로"],[491,2,"正","zhèng",[["zhèng",4]],"副、（形）","마침 ~하고 있다, 바르다"],[492,2,"周","zhōu",[["zhōu",1]],"名、（量）","주 (일주일)"],[493,2,"准备","zhǔnbèi",[["zhǔn",3],["bèi",4]],"动","준비하다"],[494,2,"自己","zìjǐ",[["zì",4],["jǐ",3]],"代","자기, 자신"],[495,2,"走","zǒu",[["zǒu",3]],"动","걷다, 떠나다"],[496,2,"走路","zǒulù",[["zǒu",3],["lù",4]],"动","길을 걷다, 걸어가다"],[497,2,"足球","zúqiú",[["zú",2],["qiú",2]],"名","축구"],[498,2,"最","zuì",[["zuì",4]],"副","가장, 제일"],[499,2,"左","zuǒ",[["zuǒ",3]],"名","왼쪽"],[500,2,"左边","zuǒbian",[["zuǒ",3],["bian",5]],"名","왼쪽"]],"wc":["一","七","三","上","下","不","两","个","中","为","么","九","也","习","书","了","二","五","人","什","今","他","以","们","会","作","你","儿","八","六","写","几","分","十","午","半","去","口","叫","可","同","名","后","吗","和","哥","四","国","在","地","多","大","天","女","她","好","妈","姐","子","字","学","家","对","小","少","岁","工","年","很","我","打","文","日","时","是","月","有","来","比","汉","没","点","爱","爸","现","生","男","百","的","茶","要","语","说","边","过","还","这","那","长","间"],"c":{"爱":["愛","사랑 애","손(爫)으로 지붕(冖) 아래 벗(友)을 감싸 안는 모양"],"八":["","여덟 팔","두 갈래로 갈라지는 선 → 나누다, 여덟"],"爸":["","아비 파","뜻 父(아버지) + 소리 巴(bā)"],"吧":["","어조사 파","뜻 口(입) + 소리 巴(bā): 말끝에 붙는 소리"],"白":["","흰 백","햇빛이 비치는 모양 → 희다, 밝다"],"天":["","하늘 천","사람(大) 머리 위의 한 획(一) → 하늘"],"百":["","일백 백","一(하나) + 소리 白(bái → bǎi)"],"半":["","반 반","소(牛)를 둘로 가르는(丷) 모양 → 절반"],"包":["","쌀 포","아기(巳)를 감싸는(勹) 모양 → 싸다, 꾸러미"],"子":["","아들 자","포대기에 싸인 아이 모양 → 아이, 명사 뒤 접미사"],"杯":["","잔 배","뜻 木(나무) + 소리 不(bù → bēi): 나무로 만든 잔"],"本":["","근본 본","나무(木) 뿌리에 표시(一) → 근본, 책을 세는 단위"],"边":["邊","가 변","뜻 辶(가다) + 소리: 걸어서 닿는 가장자리"],"病":["","병 병","뜻 疒(병들어 누움) + 소리 丙(bǐng)"],"不":["","아닐 불","하늘(一)로 날아가 닿지 못하는 새 → 아니다"],"客":["","손 객","지붕(宀) 아래 찾아온(各) 사람 → 손님"],"气":["氣","기운 기","피어오르는 김 모양 → 공기, 기운"],"要":["","요긴할 요","허리에 손을 얹은 여자(女) 모양 → 원하다, 필요하다"],"菜":["","나물 채","뜻 艹(풀) + 소리 采(cǎi) → 채소, 요리"],"茶":["","차 다","풀(艹) 아래 사람(人)과 나무(木) → 찻잎"],"唱":["","부를 창","뜻 口(입) + 소리 昌(chāng) → 노래하다"],"超":["","뛰어넘을 초","뜻 走(달리다) + 소리 召(zhào → chāo)"],"市":["","저자 시","사람들이 모여 물건을 사고파는 곳"],"车":["車","수레 거/차","車의 간체: 바퀴 달린 수레 모양"],"吃":["喫","먹을 끽","뜻 口(입) + 소리 乞(qǐ) → 먹다"],"出":["","날 출","그릇(凵)에서 싹(屮)이 돋아 나오는 모양"],"租":["","세낼 조","뜻 禾(벼) + 소리 且(qiě → zū): 곡식으로 내던 세 → 빌리다"],"穿":["","뚫을 천","구멍(穴)을 이빨(牙)로 뚫음 → 꿰다, 옷을 입다"],"打":["","칠 타","뜻 扌(손) + 소리 丁(dīng → dǎ): 손으로 치다"],"电":["電","번개 전","電의 간체: 하늘을 가르는 번개 → 전기"],"话":["話","말씀 화","讠(말) + 舌(혀) → 말, 이야기"],"大":["","큰 대","팔다리를 활짝 벌린 사람 모양"],"家":["","집 가","뜻 宀(지붕) + 豕(돼지): 돼지를 기르던 집"],"学":["學","배울 학","學의 간체: 지붕(冖) 아래에서 아이(子)가 배움"],"生":["","날 생","땅(土) 위로 싹이 돋는 모양 → 태어나다, 살다"],"到":["","이를 도","뜻 至(이르다) + 소리 刂(刀 dāo → dào)"],"的":["","과녁 적","白 + 勺: 원래 과녁, 지금은 '~의'를 뜻하는 조사"],"弟":["","아우 제","끈을 차례로 감는 모양 → 차례, 아우"],"第":["","차례 제","⺮(대나무 죽간)을 차례(弟)대로 늘어놓음"],"点":["點","점 점","點의 간체: 뜻 灬(불) + 소리 占(zhàn → diǎn)"],"脑":["腦","뇌 뇌","腦의 간체: 뜻 ⺼(몸) + 머리 모양 → 뇌"],"视":["視","볼 시","뜻 见(보다) + 소리 礻(示 shì)"],"影":["","그림자 영","햇빛(景)과 무늬(彡) → 그림자, 영상"],"院":["","집 원","뜻 阝(언덕, 장소) + 소리 完(wán → yuàn): 담장 두른 큰 건물"],"店":["","가게 점","뜻 广(집) + 소리 占(zhàn → diàn)"],"东":["東","동녘 동","東의 간체: 나무(木) 사이로 해(日)가 뜨는 쪽"],"西":["","서녘 서","새가 둥지에 앉는 모양(해 질 무렵) → 서쪽"],"都":["","도읍 도","뜻 阝(고을) + 소리 者(zhě → dū) → 도시, '모두'(dōu)"],"读":["讀","읽을 독","讀의 간체: 뜻 讠(말) + 소리 卖(mài → dú)"],"书":["書","글 서","書의 간체: 붓으로 쓴 글 → 책"],"对":["對","대할 대","對의 간체: 마주한 두 손(又, 寸) → 맞다, 대하다"],"起":["","일어날 기","뜻 走(가다) + 소리 己(jǐ → qǐ)"],"多":["","많을 다","저녁(夕)이 두 번 겹침 → 많다"],"少":["","적을 소","작은(小) 것에서 한 획(丿)을 덜어냄 → 적다"],"儿":["兒","아이 아","兒의 간체: 아이 모양, 단어 끝 얼화(r)"],"二":["","두 이","가로선 두 개"],"饭":["飯","밥 반","뜻 饣(먹을 것) + 소리 反(fǎn → fàn)"],"房":["","방 방","뜻 户(문짝) + 소리 方(fāng → fáng)"],"间":["間","사이 간","間의 간체: 문(门) 틈으로 해(日)가 비침 → 사이, 칸"],"飞":["飛","날 비","飛의 간체: 날갯짓하는 새 모양"],"机":["機","틀 기","機의 간체: 뜻 木(나무) + 소리 几(jī) → 기계"],"非":["","아닐 비","서로 등진 두 날개 → 아니다"],"常":["","항상 상","뜻 巾(천) + 소리 尚(shàng → cháng) → 늘, 항상"],"分":["","나눌 분","칼(刀)로 나눔(八) → 나누다, 분"],"钟":["鐘","쇠북 종","鍾의 간체: 뜻 钅(쇠) + 소리 中(zhōng) → 종, 시계"],"高":["","높을 고","높은 누각 모양"],"兴":["興","일 흥","興의 간체: 여러 손이 함께 들어 올림 → 일으키다, 흥겹다"],"哥":["","형 가","可(kě)가 겹침: 노래하듯 부르는 소리 → 형, 오빠"],"歌":["","노래 가","뜻 欠(입을 벌림) + 소리 哥(gē)"],"个":["個","낱 개","個의 간체: 사람(人)을 하나씩 세는 막대(丨)"],"给":["給","줄 급","뜻 纟(실) + 소리 合(hé → gěi)"],"工":["","장인 공","목수가 쓰는 자 모양 → 일, 장인"],"作":["","지을 작","뜻 亻(사람) + 소리 乍(zhà → zuò) → 만들다, 하다"],"公":["","공평할 공","사사로운 것(厶)을 나눔(八) → 공공의"],"司":["","맡을 사","입(口)으로 명령을 내리는 모양 → 맡다"],"狗":["","개 구","뜻 犭(짐승) + 소리 句(gōu → gǒu)"],"贵":["貴","귀할 귀","貴의 간체: 뜻 贝(조개=돈) → 비싸다, 귀하다"],"国":["國","나라 국","國의 간체: 국경(囗) 안의 보물(玉)"],"还":["還","돌아올 환","還의 간체: 뜻 辶(가다) → 돌아오다(huán), 아직(hái)"],"孩":["","어린아이 해","뜻 子(아이) + 소리 亥(hài → hái)"],"汉":["漢","한수 한","漢의 간체: 뜻 氵(물) → 한나라, 중국"],"语":["語","말씀 어","뜻 讠(말) + 소리 吾(wú → yǔ)"],"字":["","글자 자","지붕(宀) 아래 아이(子) → 늘어나는 글자"],"好":["","좋을 호","여자(女)와 아이(子) → 좋다"],"看":["","볼 간","눈(目) 위에 손(手)을 얹고 멀리 봄"],"听":["聽","들을 청","聽의 간체: 뜻 口(입, 소리) + 소리 斤(jīn → tīng)"],"玩":["","놀 완","뜻 王(玉, 구슬) + 소리 元(yuán → wán): 구슬을 갖고 놂"],"号":["號","이름 호","號의 간체: 뜻 口(입) → 부르다, 번호"],"喝":["","마실 갈","뜻 口(입) + 소리 曷(hé → hē)"],"和":["","화할 화","뜻 口(입) + 소리 禾(hé) → 어울리다, ~와"],"很":["","매우 흔","뜻 彳(걷다) + 소리 艮(gèn → hěn)"],"后":["後","뒤 후","後의 간체 → 뒤, 나중"],"回":["","돌아올 회","소용돌이 모양 → 돌아오다"],"会":["會","모일 회","會의 간체: 사람(人)들이 말함(云) → 모이다, ~할 줄 알다"],"火":["","불 화","타오르는 불꽃 모양"],"鸡":["雞","닭 계","雞의 간체: 뜻 鸟(새) + 又"],"蛋":["","새알 단","뜻 虫(벌레) + 소리 → 알"],"几":["幾","몇 기","幾의 간체(작은 상 모양에서 빌림) → 몇"],"人":["","사람 인","옆에서 본 사람의 두 다리"],"见":["見","볼 견","見의 간체: 눈을 크게 뜬 사람(儿) → 보다"],"件":["","물건 건","사람(亻)이 소(牛)를 나눔 → 하나하나, 건"],"饺":["餃","경단 교","뜻 饣(먹을 것) + 소리 交(jiāo → jiǎo) → 만두"],"叫":["","부르짖을 규","뜻 口(입) + 소리 丩(jiū → jiào)"],"姐":["","누이 저","뜻 女(여자) + 소리 且(qiě → jiě)"],"今":["","이제 금","입을 열어 지금을 말하는 모양 → 지금, 오늘"],"年":["","해 년","곡식을 지고 가는 사람 → 한 해 수확 → 해"],"九":["","아홉 구","팔꿈치를 굽힌 모양에서 빌림"],"觉":["覺","깨달을 각","覺의 간체: 뜻 见(보다) → 느끼다(jué), 잠(jiào)"],"得":["","얻을 득","손(寸)으로 재물(旦)을 얻고 감(彳) → 얻다, 조사 de"],"开":["開","열 개","開의 간체: 두 손(廾)으로 빗장을 들어 문을 엶"],"可":["","옳을 가","입(口)으로 허락함 → ~해도 된다"],"以":["","써 이","쟁기 모양에서 빌림 → ~로써"],"课":["課","공부할 과","뜻 讠(말) + 소리 果(guǒ → kè) → 수업"],"口":["","입 구","벌린 입 모양"],"块":["塊","덩어리 괴","塊의 간체: 뜻 土(흙) + 소리 夬(guài → kuài)"],"来":["來","올 래","來의 간체: 보리 이삭 모양에서 빌림 → 오다"],"老":["","늙을 로","허리 굽은 머리 긴 노인 모양"],"师":["師","스승 사","師의 간체 → 스승, 선생"],"了":["","마칠 료","포대기 싸인 아이 모양에서 빌림 → 완료 조사"],"冷":["","찰 랭","뜻 冫(얼음) + 소리 令(lìng → lěng)"],"里":["裏","마을 리","田(밭) + 土(흙) → 마을, 안쪽(裏)"],"两":["兩","두 량","兩의 간체 → 둘"],"零":["","떨어질 령","뜻 雨(비) + 소리 令(lìng → líng) → 영(0)"],"六":["","여섯 륙","지붕 모양에서 빌린 숫자"],"妈":["媽","어미 마","媽의 간체: 뜻 女(여자) + 소리 马(mǎ)"],"吗":["嗎","어조사 마","뜻 口(입) + 소리 马(mǎ) → 의문 조사"],"买":["買","살 매","買의 간체: 원래 网(그물) + 贝(돈) → 사다"],"卖":["賣","팔 매","賣의 간체: 买(사다) 위에 十 → 내놓아 팔다"],"忙":["","바쁠 망","뜻 忄(마음) + 소리 亡(wáng → máng): 마음이 없어질 만큼 바쁨"],"猫":["貓","고양이 묘","뜻 犭(짐승) + 소리 苗(miáo → māo)"],"没":["沒","빠질 몰","뜻 氵(물) + 소리 殳 → 물에 잠겨 없음 → 없다"],"关":["關","관계할 관","關의 간체: 문빗장 → 닫다, 관계"],"系":["","맬 계","뜻 糸(실) → 잇다, 관계"],"事":["","일 사","손에 붓·깃발을 쥔 모양 → 일"],"有":["","있을 유","손(⺈)에 고기(月)를 쥔 모양 → 있다"],"妹":["","누이 매","뜻 女(여자) + 소리 未(wèi → mèi)"],"们":["們","무리 문","們의 간체: 뜻 亻(사람) + 소리 门(mén) → ~들"],"米":["","쌀 미","쌀알이 흩어진 모양"],"面":["","낯 면","사람의 얼굴 모양 → 얼굴, 면 / 麵(국수)"],"条":["條","가지 조","條의 간체: 뜻 木(나무) → 가늘고 긴 것"],"名":["","이름 명","저녁(夕)에 입(口)으로 이름을 부름"],"明":["","밝을 명","해(日) + 달(月) → 밝다"],"哪":["","어찌 나","뜻 口 + 소리 那(nà → nǎ) → 어느"],"些":["","적을 사","소리 此(cǐ → xiē) + 二 → 약간"],"那":["","어찌 나","→ 그, 저"],"男":["","사내 남","밭(田)에서 힘(力)을 쓰는 사람"],"朋":["","벗 붕","月이 나란히 둘 → 벗"],"友":["","벗 우","두 손(又)을 맞잡은 모양"],"呢":["","어조사 니","뜻 口 + 소리 尼(ní → ne)"],"能":["","능할 능","곰의 머리·몸·발 모양에서 빌림 → 할 수 있다"],"你":["","너 니","亻(사람) + 尔(너) → 너"],"您":["","당신 닌","你 + 心(마음) → 마음을 담은 '당신'"],"牛":["","소 우","뿔 달린 소머리 모양"],"奶":["","젖 내","뜻 女(여자) + 소리 乃(nǎi)"],"女":["","계집 녀","무릎 꿇고 앉은 여자 모양"],"士":["","선비 사","도끼 모양에서 → 사내, 선비"],"便":["","편할 편","亻(사람) + 更(고치다) → 편하다(biàn), 싸다(pián)"],"宜":["","마땅할 의","지붕(宀) 아래 제사상(且) → 알맞다"],"漂":["","떠다닐 표","뜻 氵(물) + 소리 票(piào)"],"亮":["","밝을 량","높은 곳(亠) 등불 아래 사람(几) → 밝다"],"苹":["蘋","사과 평","蘋의 간체: 뜻 艹(풀) + 소리 平(píng)"],"果":["","열매 과","나무(木) 위에 열매(田)"],"七":["","일곱 칠","가로선을 자르는 모양에서 빌림"],"床":["牀","평상 상","牀의 간체: 广(집) + 木(나무) → 침대"],"千":["","일천 천","사람(亻→丿) + 十"],"前":["","앞 전","앞으로 나아가는 배 모양 → 앞"],"钱":["錢","돈 전","錢의 간체: 뜻 钅(쇠) + 소리 戋(jiān → qián)"],"请":["請","청할 청","뜻 讠(말) + 소리 青(qīng → qǐng)"],"问":["問","물을 문","問의 간체: 뜻 口(입) + 소리 门(mén → wèn)"],"去":["","갈 거","사람이 집을 떠나는 모양 → 가다"],"热":["熱","더울 열","熱의 간체: 뜻 灬(불) + 소리 执(zhí → rè)"],"认":["認","알 인","認의 간체: 뜻 讠(말) + 소리 人(rén → rèn)"],"识":["識","알 식","識의 간체: 뜻 讠(말) + 소리 只(zhǐ → shí)"],"日":["","날 일","해 모양"],"三":["","석 삼","가로선 세 개"],"商":["","장사 상","→ 장사, 상업"],"上":["","윗 상","기준선 위에 점 → 위"],"班":["","나눌 반","칼(刂)로 옥(王)을 둘로 나눔 → 반, 근무조"],"午":["","낮 오","절굿공이 모양에서 빌림 → 한낮"],"谁":["誰","누구 수","誰의 간체: 뜻 讠(말) + 소리 隹(zhuī → shéi)"],"什":["","열사람 십","亻 + 十 → '什么(무엇)'에 쓰임"],"么":["麼","작을 마","麼의 간체 → '什么·怎么' 뒤에 붙음"],"十":["","열 십","가로·세로가 만나는 모양"],"时":["時","때 시","時의 간체: 뜻 日(해) + 소리 寸 → 때, 시간"],"候":["","기후 후","뜻 亻 + 소리 → 때, 기다리다"],"是":["","옳을 시","해(日) 아래 바름(疋) → 옳다, ~이다"],"手":["","손 수","다섯 손가락을 편 손 모양"],"水":["","물 수","흐르는 물줄기 모양"],"睡":["","잘 수","뜻 目(눈) + 소리 垂(chuí → shuì): 눈꺼풀이 드리움"],"说":["說","말씀 설","說의 간체: 뜻 讠(말) + 소리 兑(duì → shuō)"],"四":["","넉 사","사방이 막힌 방(囗) → 넷"],"岁":["歲","해 세","歲의 간체: 山 + 夕 → 해, 나이"],"他":["","다를 타","亻(사람) + 也 → 그(남자)"],"它":["","다를 타","뱀 모양에서 빌림 → 그것(사물·동물)"],"她":["","그녀 타","女(여자) + 也 → 그녀 (근대에 만든 글자)"],"太":["","클 태","大에 점(丶)을 더해 더 큼 → 너무"],"同":["","한가지 동","모두(凡) 한 입(口) → 같다"],"外":["","바깥 외","저녁(夕)에 치는 점(卜) → 바깥"],"晚":["","늦을 만","뜻 日(해) + 소리 免(miǎn → wǎn): 해가 진 뒤"],"喂":["","부를 위","뜻 口(입) + 소리 畏(wèi) → 여보세요"],"题":["題","제목 제","뜻 页(머리) + 소리 是(shì → tí) → 제목, 문제"],"我":["","나 아","손(扌)에 창(戈)을 든 모양에서 빌림 → 나"],"五":["","다섯 오","숫자 모양"],"喜":["","기쁠 희","북(壴) 치며 노래(口)함 → 기쁘다"],"欢":["歡","기쁠 환","歡의 간체: 뜻 欠(입을 벌림) → 기뻐하다"],"下":["","아래 하","기준선 아래에 점 → 아래"],"雨":["","비 우","구름에서 빗방울이 떨어지는 모양"],"先":["","먼저 선","앞서 걸어가는 발(止) + 사람(儿) → 먼저"],"现":["現","나타날 현","現의 간체: 뜻 王(玉) + 소리 见(jiàn → xiàn)"],"在":["","있을 재","뜻 土(땅) + 소리 才(cái → zài)"],"想":["","생각 상","뜻 心(마음) + 소리 相(xiāng → xiǎng)"],"小":["","작을 소","작게 나뉜(八) 조각 → 작다"],"写":["寫","베낄 사","寫의 간체 → 쓰다"],"谢":["謝","사례할 사","謝의 간체: 뜻 讠(말) + 소리 射(shè → xiè)"],"新":["","새 신","도끼(斤)로 막 벤 나무 → 새롭다"],"星":["","별 성","뜻 日(빛) + 소리 生(shēng → xīng)"],"期":["","기약할 기","뜻 月(달) + 소리 其(qí → qī) → 기간"],"休":["","쉴 휴","사람(亻)이 나무(木)에 기대어 쉼"],"息":["","숨쉴 식","코(自)와 마음(心) → 숨, 쉬다"],"习":["習","익힐 습","習의 간체: 새가 날갯짓을 거듭 익힘"],"校":["","학교 교","뜻 木(나무) + 소리 交(jiāo → xiào)"],"雪":["","눈 설","뜻 雨(비) + 손(彐)으로 쓸어 담는 눈"],"也":["","어조사 야","→ ~도, 역시"],"一":["","한 일","가로선 하나"],"衣":["","옷 의","옷깃을 여민 윗옷 모양"],"服":["","옷 복","몸에 옷을 입힘 → 옷, 복종하다"],"医":["醫","의원 의","醫의 간체: 상자(匸) 안의 화살(矢) → 치료하다"],"椅":["","의자 의","뜻 木(나무) + 소리 奇(qí → yǐ)"],"元":["","으뜸 원","머리(二)를 강조한 사람(儿) → 으뜸, 위안"],"月":["","달 월","초승달 모양"],"再":["","다시 재","→ 다시, 또"],"早":["","이를 조","해(日)가 막 떠오름(十) → 이르다"],"怎":["","어찌 즘","뜻 心(마음) + 소리 乍(zhà → zěn)"],"样":["樣","모양 양","樣의 간체: 뜻 木 + 소리 羊(yáng → yàng)"],"找":["","찾을 조","손(扌)에 창(戈)을 들고 찾아다님"],"这":["這","이 저","這의 간체: 뜻 辶(가다) + 文 → 이, 이것"],"真":["","참 진","→ 참으로, 진짜"],"正":["","바를 정","발(止)이 바른 자리(一)에 멈춤"],"只":["","다만 지","입(口)에서 나오는 짧은 말 → 다만 / 隻(마리)"],"知":["","알 지","뜻 口(입) + 소리 矢(shǐ → zhī) → 알다"],"道":["","길 도","辶(가다) + 首(머리) → 길, 말하다"],"中":["","가운데 중","네모(口) 한가운데를 꿰뚫는 선"],"文":["","글월 문","가슴에 새긴 무늬 → 글"],"住":["","살 주","뜻 亻(사람) + 소리 主(zhǔ → zhù)"],"桌":["","탁자 탁","卓(높다) + 木(나무) → 탁자"],"昨":["","어제 작","뜻 日(날) + 소리 乍(zhà → zuó)"],"坐":["","앉을 좌","두 사람(从)이 땅(土)에 앉음"],"做":["","지을 주","亻(사람) + 故 → 하다, 만들다"],"啊":["","어조사 아","뜻 口(입) + 소리 阿(ā)"],"色":["","빛 색","→ 색, 빛깔"],"帮":["幫","도울 방","幫의 간체: 뜻 巾(천) + 소리 邦(bāng)"],"比":["","견줄 비","두 사람(匕)이 나란히 섬 → 견주다"],"笔":["筆","붓 필","筆의 간체: ⺮(대나무) + 毛(털) → 붓"],"别":["別","다를 별","칼(刂)로 갈라 나눔 → 다르다, ~하지 마라"],"错":["錯","어긋날 착","錯의 간체: 뜻 钅(쇠) + 소리 昔(xī → cuò)"],"意":["","뜻 의","音(소리) + 心(마음) → 마음의 소리, 뜻"],"思":["","생각 사","田(머리) + 心(마음) → 생각하다"],"长":["長","길 장","長의 간체: 머리털이 긴 노인 → 길다(cháng), 자라다(zhǎng)"],"站":["","설 참","뜻 立(서다) + 소리 占(zhàn) → 서다, 역"],"门":["門","문 문","門의 간체: 두 짝 문 모양"],"词":["詞","말 사","詞의 간체: 뜻 讠(말) + 소리 司(sī → cí)"],"次":["","버금 차","→ 다음, 횟수"],"从":["從","좇을 종","從의 간체: 사람(人) 뒤에 사람(人) → 따르다, ~부터"],"但":["","다만 단","뜻 亻 + 소리 旦(dàn) → 다만, 그러나"],"地":["","땅 지","뜻 土(흙) + 소리 也 → 땅 / 조사 de"],"等":["","무리 등","⺮(죽간) + 寺 → 등급, 기다리다"],"铁":["鐵","쇠 철","鐵의 간체: 뜻 钅(쇠) + 소리 失(shī → tiě)"],"懂":["","알 동","뜻 忄(마음) + 소리 董(dǒng)"],"动":["動","움직일 동","動의 간체: 뜻 力(힘) + 소리 云 → 움직이다"],"馆":["館","객사 관","館의 간체: 饣(음식) + 官 → 손님을 대접하는 집"],"告":["","알릴 고","牛 + 口(입) → 알리다"],"诉":["訴","하소연할 소","訴의 간체: 뜻 讠(말) + 소리 斥 → 말하다"],"跟":["","발꿈치 근","뜻 足(발) + 소리 艮(gèn → gēn) → 따라가다, ~와"],"交":["","사귈 교","다리를 꼰 사람 → 엇갈리다, 사귀다"],"过":["過","지날 과","過의 간체: 뜻 辶(가다) → 지나다, 경험 조사"],"黑":["","검을 흑","굴뚝 그을음(灬 위) → 검다"],"红":["紅","붉을 홍","紅의 간체: 뜻 纟(실) + 소리 工(gōng → hóng)"],"花":["","꽃 화","艹(풀) + 化(변하다, 소리 huà → huā)"],"画":["畫","그림 화","畫의 간체 → 그리다, 그림"],"坏":["壞","무너질 괴","壞의 간체: 뜻 土(흙) + 소리 不(bù → huài)"],"场":["場","마당 장","場의 간체: 뜻 土(땅) → 장소, 마당"],"票":["","표 표","→ 표, 티켓"],"记":["記","기록할 기","記의 간체: 뜻 讠(말) + 소리 己(jǐ → jì)"],"教":["","가르칠 교","소리 孝 + 攵(회초리를 든 손) → 가르치다"],"室":["","집 실","뜻 宀(지붕) + 소리 至(zhì → shì) → 방"],"介":["","낄 개","사이에 끼어든 사람(人) → 소개하다"],"绍":["紹","이을 소","紹의 간체: 뜻 纟(실) + 소리 召(zhào → shào)"],"进":["進","나아갈 진","進의 간체: 뜻 辶(가다) + 소리 井(jǐng → jìn)"],"近":["","가까울 근","뜻 辶(가다) + 소리 斤(jīn → jìn)"],"经":["經","지날 경","經의 간체: 뜻 纟(실, 날실) → 지나다, 경험"],"酒":["","술 주","氵(물) + 酉(술독) → 술"],"就":["","나아갈 취","→ 곧, 바로"],"咖":["","커피 가","뜻 口 + 소리 加(jiā → kā) — 음역 글자"],"啡":["","커피 비","뜻 口 + 소리 非(fēi) — 음역 글자"],"始":["","비로소 시","뜻 女 + 소리 台(tái → shǐ) → 시작하다"],"考":["","상고할 고","뜻 耂(노인) + 소리 丂 → 시험 보다"],"试":["試","시험 시","試의 간체: 뜻 讠(말) + 소리 式(shì)"],"裤":["褲","바지 고","褲의 간체: 뜻 衤(옷) + 소리 库(kù)"],"快":["","쾌할 쾌","뜻 忄(마음) + 소리 夬(guài → kuài) → 빠르다, 즐겁다"],"乐":["樂","즐길 락","樂의 간체: 악기 모양 → 즐겁다(lè), 음악(yuè)"],"篮":["籃","바구니 람","籃의 간체: 뜻 ⺮(대나무) + 소리 监(jiān → lán)"],"球":["","공 구","뜻 王(玉) + 소리 求(qiú)"],"累":["","여러 루","田 + 糸(실) → 쌓이다, 피곤하다(lèi)"],"离":["離","떠날 리","離의 간체 → 떨어지다, ~로부터"],"楼":["樓","다락 루","樓의 간체: 뜻 木(나무) + 소리 娄(lóu)"],"路":["","길 로","뜻 足(발) + 소리 各(gè → lù)"],"旅":["","나그네 려","깃발 아래 사람들이 떠남 → 여행"],"游":["遊","헤엄칠 유","뜻 氵(물) + 소리 斿(yóu)"],"绿":["綠","푸를 록","綠의 간체: 뜻 纟(실) + 소리 录(lù → lǜ)"],"慢":["","게으를 만","뜻 忄(마음) + 소리 曼(màn) → 느리다"],"每":["","매양 매","→ 매, 각각"],"拿":["","잡을 나","合(합치다) + 手(손) → 손에 쥐다"],"鸟":["鳥","새 조","鳥의 간체: 새 모양"],"旁":["","곁 방","→ 옆, 곁"],"跑":["","달릴 포","뜻 足(발) + 소리 包(bāo → pǎo)"],"步":["","걸음 보","두 발(止)을 번갈아 내딛음 → 걸음"],"妻":["","아내 처","손으로 머리를 매만지는 여자(女) → 아내"],"晴":["","갤 청","뜻 日(해) + 소리 青(qīng → qíng)"],"让":["讓","사양할 양","讓의 간체: 뜻 讠(말) + 소리 上 → 양보하다, ~하게 하다"],"肉":["","고기 육","갈빗살 모양"],"网":["網","그물 망","網의 간체: 그물 모양 → 인터넷"],"身":["","몸 신","배가 부른 사람 모양 → 몸"],"体":["體","몸 체","體의 간체: 亻(사람) + 本(근본) → 몸"],"情":["","뜻 정","뜻 忄(마음) + 소리 青(qīng → qíng)"],"表":["","겉 표","毛(털) + 衣(옷) → 겉옷, 겉 / 錶(시계)"],"舒":["","펼 서","舍(집) + 予 → 펴다, 편안하다"],"送":["","보낼 송","辶(가다) → 보내다, 배웅하다"],"虽":["雖","비록 수","雖의 간체 → 비록 ~이지만"],"然":["","그럴 연","뜻 灬(불) + 소리 肰 → 그러하다"],"所":["","바 소","户(문) + 斤(도끼) → 곳, 그래서(所以)"],"疼":["","아플 동","뜻 疒(병) + 소리 冬(dōng → téng)"],"踢":["","찰 척","뜻 足(발) + 소리 易(yì → tī)"],"跳":["","뛸 도","뜻 足(발) + 소리 兆(zhào → tiào)"],"舞":["","춤출 무","→ 춤추다"],"头":["頭","머리 두","頭의 간체 → 머리"],"完":["","완전할 완","뜻 宀(집) + 소리 元(yuán → wán) → 끝나다"],"万":["萬","일만 만","萬의 간체 → 만(10,000)"],"往":["","갈 왕","뜻 彳(걷다) + 소리 王(wáng → wǎng) → ~쪽으로"],"忘":["","잊을 망","亡(없어지다, 소리 wáng) + 心(마음) → 잊다"],"为":["爲","할 위","爲의 간체 → ~을 위하여(wèi), ~이 되다(wéi)"],"位":["","자리 위","사람(亻)이 서(立) 있는 자리"],"希":["","바랄 희","→ 바라다"],"望":["","바랄 망","달(月)을 바라보는 사람 → 바라다"],"洗":["","씻을 세","뜻 氵(물) + 소리 先(xiān → xǐ)"],"笑":["","웃을 소","⺮ + 夭(사람) → 웃다"],"姓":["","성 성","女(여자) + 生(낳다, 소리 shēng → xìng) → 성씨"],"颜":["顏","얼굴 안","顏의 간체: 뜻 页(머리) + 소리 彦(yàn → yán)"],"眼":["","눈 안","뜻 目(눈) + 소리 艮(gèn → yǎn)"],"睛":["","눈동자 정","뜻 目(눈) + 소리 青(qīng → jīng)"],"药":["藥","약 약","藥의 간체: 뜻 艹(풀) + 소리 约(yuē → yào)"],"爷":["爺","아비 야","爺의 간체: 뜻 父(아버지) → 할아버지"],"已":["","이미 이","→ 이미"],"因":["","인할 인","囗 + 大 → 원인, 왜냐하면"],"阴":["陰","그늘 음","陰의 간체: 阝(언덕) + 月(달) → 흐리다"],"泳":["","헤엄칠 영","뜻 氵(물) + 소리 永(yǒng)"],"右":["","오른쪽 우","손(又→ナ) + 口 → 오른쪽"],"鱼":["魚","물고기 어","魚의 간체: 물고기 모양"],"远":["遠","멀 원","遠의 간체: 뜻 辶(가다) + 소리 元(yuán → yuǎn)"],"运":["運","옮길 운","運의 간체: 뜻 辶(가다) + 소리 云(yún → yùn)"],"丈":["","어른 장","→ 길이 단위, 丈夫(남편)"],"夫":["","지아비 부","비녀 꽂은 성인 남자(大) → 남편"],"着":["","붙을 착","→ ~하고 있다(zhe)"],"周":["","두루 주","→ 둘레, 주(일주일)"],"准":["準","준할 준","準의 간체: 뜻 冫(물) + 소리 隹 → 기준, 준비"],"备":["備","갖출 비","備의 간체 → 갖추다"],"自":["","스스로 자","코 모양(자기를 가리킬 때 코를 가리킴)"],"己":["","몸 기","→ 자기"],"走":["","달릴 주","팔을 흔들며 걷는 사람(土) + 발(止) → 걷다"],"足":["","발 족","무릎(口) 아래 발 모양"],"最":["","가장 최","→ 가장, 제일"],"左":["","왼 좌","왼손(ナ) + 工(도구) → 왼쪽"]}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const W=D.w.map(r=>({i:r[0],l:r[1],h:r[2],p:r[3],sy:r[4],pos:r[5],ko:r[6]}));
+const BY={};W.forEach(w=>BY[w.i]=w);
+const WC=D.wc;const CH=D.c;const WCS=new Set(WC);
+const KEY='hsk2-500-v1';
+let st={s:{},done:[],days:[],xp:{},wrong:{},wr:{}};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object')st=Object.assign(st,v)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const POS={'名':'명사','动':'동사','形':'형용사','副':'부사','代':'대명사','数':'수사','量':'양사','助':'조사','介':'개사','连':'접속사','叹':'감탄사','前缀':'접두사','后缀':'접미사','数量':'수량사'};
+const posKo=p=>{const a=p?p.split('、').filter(x=>!/[（(]/.test(x)).map(x=>POS[x]||x):[];return a.length?a.join(' · '):'구(句)'};
+
+/* per-character breakdown: traditional form, Korean 훈음, structure, other words sharing the character */
+const hunLine=w=>[...new Set(w.h)].filter(c=>CH[c]).map(c=>`${esc(c)}${CH[c][0]?'('+esc(CH[c][0])+')':''} ${esc(CH[c][1])}`).join(' · ');
+const hjHTML=w=>`<div class="hj"><h3>한자 풀이</h3>${[...new Set(w.h)].filter(c=>CH[c]).map(c=>{const [t,h,e]=CH[c];
+    const rel=W.filter(x=>x.i!==w.i&&x.h.includes(c)&&x.h!==w.h).slice(0,6);
+    return `<div class="hjc"><div class="g hz">${esc(c)}${t?`<small>${esc(t)}</small>`:''}</div><div><b>${esc(h)}</b><p>${esc(e)}</p>${rel.length?`<div class="rel">${rel.map(x=>`<span><span class="hz">${esc(x.h)}</span>${esc(x.ko.split(',')[0])}</span>`).join('')}</div>`:''}</div></div>`}).join('')}</div>`;
+/* pinyin with tone colours, keeping the original spacing */
+const pyHTML=w=>{const pp=w.p.split('/')[0];let pos=0,out='';
+  for(const [s,t] of w.sy){const k=pp.indexOf(s,pos);if(k<0){out+=`<span class="t${t}">${esc(s)}</span>`;continue}
+    out+=esc(pp.slice(pos,k))+`<span class="t${t}">${esc(s)}</span>`;pos=k+s.length}
+  return out+esc(pp.slice(pos))+(w.p.includes('/')?' / '+esc(w.p.split('/')[1]):'')};
+const MARK={1:'̄',2:'́',3:'̌',4:'̀'};
+const setTone=(s,t)=>{const b=s.normalize('NFD').replace(/[̀́̄̌]/g,'').normalize('NFC');if(t===5)return b;
+  const lo=b.toLowerCase();let k=lo.indexOf('a');if(k<0)k=lo.indexOf('e');if(k<0&&lo.includes('ou'))k=lo.indexOf('o');
+  if(k<0){for(let j=lo.length-1;j>=0;j--)if('aeiouü'.includes(lo[j])){k=j;break}}
+  if(k<0)return b;return (b.slice(0,k+1)+MARK[t]).normalize('NFC')+b.slice(k+1)};
+const plainPy=w=>w.p.split('/')[0];
+const pyVariant=(w,tones)=>{const pp=plainPy(w);let pos=0,out='';
+  w.sy.forEach(([s,t],j)=>{const k=pp.indexOf(s,pos);const ns=setTone(s,tones[j]);if(k<0){out+=ns;return}out+=pp.slice(pos,k)+ns;pos=k+s.length});
+  return out+pp.slice(pos)};
+
+/* speech */
+let voices=[],zh=null;
+const loadV=()=>{try{voices=speechSynthesis.getVoices();zh=voices.find(v=>/zh[-_]CN/i.test(v.lang))||voices.find(v=>/^(zh|cmn)/i.test(v.lang))||null}catch(e){}};
+try{loadV();speechSynthesis.addEventListener('voiceschanged',loadV)}catch(e){}
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.8;if(zh)u.voice=zh;speechSynthesis.speak(u)}catch(e){}};
+/* AI voice clips, generated ahead of time and shipped as audio.json */
+let AUD=null;const URLS={};const player=new Audio();
+const play=i=>{const w=BY[i];if(!w)return;if(AUD&&AUD[i]){let u=URLS[i];
+    if(!u){const b=atob(AUD[i]);const arr=new Uint8Array(b.length);for(let k=0;k<b.length;k++)arr[k]=b.charCodeAt(k);u=URLS[i]=URL.createObjectURL(new Blob([arr],{type:'audio/mpeg'}))}
+    try{player.pause();player.src=u;player.currentTime=0;const p=player.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}return}
+  say(w.h)};
+const audSt=$('aud');
+(async()=>{try{const r=await fetch('audio.json');if(!r.ok)throw 0;const total=+r.headers.get('Content-Length')||2603865;
+  const rd=r.body&&r.body.getReader?r.body.getReader():null;let txt;
+  if(rd){const parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;audSt.textContent=`AI 발음 불러오는 중 ${Math.min(99,Math.round(got/total*100))}%`}
+    const all=new Uint8Array(got);let o=0;for(const p of parts){all.set(p,o);o+=p.length}txt=new TextDecoder().decode(all)}else txt=await r.text();
+  AUD=JSON.parse(txt);audSt.textContent='AI 발음 준비 완료'}catch(e){audSt.textContent='AI 발음을 불러오지 못해 기기 음성으로 읽어요'}})();
+
+/* lessons: 50 lessons of 10 words in 4 units that follow the study plan */
+const UNITS=[{n:'1단원 · 1급 기초',t:'1주차 (12/7~12/13) · 1~150번',a:1,b:150},{n:'2단원 · 1급 완성',t:'2주차 (12/14~12/20) · 151~300번',a:151,b:300},{n:'3단원 · 2급 전반',t:'3주차 (12/21~12/27) · 301~400번',a:301,b:400},{n:'4단원 · 2급 후반',t:'4주차 (12/28~1/3) · 401~500번',a:401,b:500}];
+const LES=[];UNITS.forEach((u,ui)=>{for(let a=u.a;a<=u.b;a+=10){LES.push({id:LES.length,u:ui,ids:W.filter(w=>w.i>=a&&w.i<a+10).map(w=>w.i),a,b:Math.min(a+9,u.b)})}});
+const lvl=i=>st.s[i]===undefined?-1:st.s[i];
+const status=i=>{const v=lvl(i);return v<0?0:v>=3?2:1};
+
+/* header stats */
+const streak=()=>{const set=new Set(st.days);let d=new Date();if(!set.has(today())){d.setDate(d.getDate()-1)}let n=0;
+  for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n};
+const stats=()=>{const known=W.filter(w=>status(w.i)===2).length;$('sKnown').textContent=known;$('sBar').style.width=(known/5)+'%';
+  $('sStreak').textContent=streak()+'일';$('sXp').textContent=st.xp[today()]||0};
+
+/* path */
+const OFF=[0,55,85,55,0,-55,-85,-55];
+const renderPath=()=>{const next=LES.find(l=>!st.done.includes(l.id));let h='';
+  UNITS.forEach((u,ui)=>{h+=`<div class="unit${ui%2?' alt':''}"><h3>${esc(u.n)}</h3><p>${esc(u.t)}</p></div><div class="nodes">`;
+    LES.filter(l=>l.u===ui).forEach((l,k)=>{const cls=st.done.includes(l.id)?'done':(next&&next.id===l.id?'next':'');
+      h+=`<button class="node ${cls}" style="--x:${OFF[k%8]}" data-l="${l.id}" aria-label="레슨 ${l.id+1}, ${l.a}~${l.b}번${cls==='done'?', 완료':''}"><span class="sq hz"><span>${esc(BY[l.ids[0]].h[0])}</span></span><small>${l.a}~${l.b}</small></button>`});
+    h+='</div>'});
+  $('path').innerHTML=h;
+  const pool=revPool();$('revBtn').disabled=!pool.length;
+  $('revInfo').textContent=pool.length?`틀렸던 단어 ${Object.keys(st.wrong).length}개 · 아직 약한 단어 ${W.filter(w=>status(w.i)===1).length}개에서 골라 복습해요.`:'레슨을 하나 끝내면 틀린 단어와 약한 단어를 모아 복습할 수 있어요.'};
+const revPool=()=>W.filter(w=>lvl(w.i)>=0).sort((a,b)=>((st.wrong[b.i]?10:0)-lvl(b.i))-((st.wrong[a.i]?10:0)-lvl(a.i)));
+
+/* questions */
+const pick=(w,n,key)=>{const near=W.filter(x=>x.i!==w.i&&x.h!==w.h&&x.ko!==w.ko&&Math.abs(x.i-w.i)<160);
+  const same=shuffle(near.filter(x=>x.pos.split('、')[0]===w.pos.split('、')[0]));const rest=shuffle(near);
+  const out=[];for(const x of same.concat(rest)){if(out.length>=n)break;if(!out.some(o=>o[key]===x[key])&&x[key]!==w[key])out.push(x)}return out};
+const toneOpts=w=>{const base=w.sy.map(x=>x[1]);const right=plainPy(w);const set=new Set([right]);let guard=0;
+  while(set.size<4&&guard++<60){const t=base.slice();const j=Math.floor(Math.random()*t.length);let nt;do{nt=1+Math.floor(Math.random()*4)}while(nt===t[j]);t[j]=nt;
+    if(t.length>1&&Math.random()<.35){const j2=(j+1)%t.length;t[j2]=1+Math.floor(Math.random()*4)}set.add(pyVariant(w,t))}
+  return [...set]};
+const makeQ=(w,type)=>{if(type==='a'&&!AUD&&!zh)type='h';
+  if(type==='t'){const o=toneOpts(w);if(o.length<3)type='m';else{const opts=shuffle(o.slice());return{type,w,opts,ans:opts.indexOf(plainPy(w))}}}
+  const key=type==='m'?'ko':'h';const d=pick(w,3,key);const opts=shuffle([w,...d]).map(x=>x[key]);return{type,w,opts,ans:opts.indexOf(w[key])}};
+const TYPES=['m','h','a','t'];
+
+/* lesson engine */
+let L=null;
+const startLesson=id=>{const ids=shuffle(LES[id].ids.slice());const steps=[];
+  [ids.slice(0,5),ids.slice(5)].forEach(ch=>{ch.forEach(i=>steps.push({k:'intro',w:BY[i]}));shuffle(ch.slice()).forEach((i,k)=>steps.push({k:'q',q:makeQ(BY[i],k%2?'h':'m')}))});
+  shuffle(ids.slice()).slice(0,6).forEach((i,k)=>steps.push({k:'q',q:makeQ(BY[i],k%2?'t':'a')}));
+  open({mode:'lesson',id,steps})};
+const startReview=()=>{const pool=revPool().slice(0,30);const ids=shuffle(pool).slice(0,15);
+  open({mode:'review',steps:ids.map((w,k)=>({k:'q',q:makeQ(w,TYPES[k%4])}))})};
+const open=o=>{L=Object.assign(o,{idx:0,ok:0,n:0,re:new Set(),sel:-1,checked:false});$('ls').classList.add('on');document.body.style.overflow='hidden';show()};
+const close=()=>{$('ls').classList.remove('on');document.body.style.overflow='';L=null;renderAll()};
+const foot=(cls,html,label,dis)=>{$('lf').className='lfoot '+cls;$('fb').innerHTML=html;$('lgo').textContent=label;$('lgo').disabled=!!dis;$('lgo').className='btn'+(cls==='ok'?' g':'')};
+const cellsHTML=h=>`<div class="cells${h.length>2?' sm':''}">${[...h].map(c=>`<span class="sq hz"><span>${esc(c)}</span></span>`).join('')}</div>`;
+const show=()=>{$('lp').style.width=(L.idx/L.steps.length*100)+'%';const s=L.steps[L.idx];L.sel=-1;L.checked=false;
+  if(!s)return finish();
+  if(s.k==='intro'){const w=s.w;
+    $('lb').innerHTML=`<div class="card"><span class="new">새 단어</span>${cellsHTML(w.h)}<div class="py">${pyHTML(w)}</div><div class="ko">${esc(w.ko)}</div><div class="pos">${esc(posKo(w.pos))} · ${w.l}급 ${w.i}번</div><button class="big-spk" data-say="${w.i}" aria-label="발음 듣기">${SPK}</button>${hjHTML(w)}</div>`;
+    play(w.i);if(st.s[w.i]===undefined){st.s[w.i]=0;save()}foot('','','계속');return}
+  const q=s.q,w=q.w;let pr='';
+  if(q.type==='m')pr=`<h2>무슨 뜻일까요?</h2><div class="prompt">${cellsHTML(w.h)}</div>`;
+  if(q.type==='h')pr=`<h2>알맞은 한자를 고르세요</h2><div class="prompt"><div class="ko">${esc(w.ko)}</div></div>`;
+  if(q.type==='a')pr=`<h2>듣고 알맞은 한자를 고르세요</h2><div class="prompt"><button class="big-spk" data-say="${w.i}" aria-label="다시 듣기">${SPK}</button></div>`;
+  if(q.type==='t')pr=`<h2>병음과 성조가 맞는 것은?</h2><div class="prompt">${cellsHTML(w.h)}<div class="ko" style="font-size:18px;font-weight:500">${esc(w.ko)}</div></div>`;
+  const oc=q.type==='m'?'':q.type==='t'?' py':' hz';
+  $('lb').innerHTML=pr+`<div class="opts">${q.opts.map((o,k)=>`<button class="opt${oc}" data-o="${k}"><kbd>${k+1}</kbd>${esc(o)}</button>`).join('')}</div>`;
+  if(q.type==='a')play(w.i);foot('','','확인',true)};
+const choose=k=>{if(L.checked)return;L.sel=k;document.querySelectorAll('.opt').forEach((b,j)=>b.classList.toggle('sel',j===k));$('lgo').disabled=false};
+const check=()=>{const s=L.steps[L.idx],q=s.q,w=q.w;L.checked=true;L.n++;const right=L.sel===q.ans;
+  document.querySelectorAll('.opt').forEach((b,j)=>{b.classList.remove('sel');if(j===q.ans)b.classList.add('ok');else if(j===L.sel)b.classList.add('no')});
+  const info=`<span class="hz">${esc(w.h)}</span> <span class="py">${pyHTML(w)}</span> · ${esc(w.ko)}<span class="hun">${hunLine(w)}</span>`;
+  if(right){L.ok++;st.s[w.i]=Math.min(5,Math.max(0,lvl(w.i))+1);if(L.mode==='review'&&st.s[w.i]>=3)delete st.wrong[w.i];foot('ok',`<b>정답!</b>${info}`,'계속');play(w.i)}
+  else{st.s[w.i]=Math.max(0,lvl(w.i)-1);st.wrong[w.i]=1;if(!L.re.has(L.idx)){L.re.add(L.steps.length);L.steps.push({k:'q',q:makeQ(w,q.type)})}foot('no',`<b>아쉬워요</b>정답: ${info}`,'계속')}
+  save()};
+const go=()=>{if(!L)return;const s=L.steps[L.idx];if(L.done){close();return}
+  if(s&&s.k==='q'&&!L.checked){if(L.sel>=0)check();return}L.idx++;show()};
+const finish=()=>{L.done=true;const gain=L.ok+(L.mode==='lesson'?10:5);const d=today();st.xp[d]=(st.xp[d]||0)+gain;if(!st.days.includes(d))st.days.push(d);
+  if(L.mode==='lesson'&&!st.done.includes(L.id))st.done.push(L.id);save();
+  const acc=L.n?Math.round(L.ok/L.n*100):100;
+  $('lb').innerHTML=`<div class="done-box"><span class="new">${L.mode==='lesson'?'레슨 완료':'복습 완료'}</span><h2>${L.mode==='lesson'?`${LES[L.id].a}~${LES[L.id].b}번 단어를 익혔어요`:'복습을 마쳤어요'}</h2><div class="score"><div><b>+${gain}</b>XP</div><div><b>${acc}%</b>정확도</div><div><b>${streak()}일</b>연속 학습</div></div></div>`;
+  $('lp').style.width='100%';foot('ok','','경로로 돌아가기')};
+
+/* words list */
+let fLv='0',fSt='a';
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[\s'’\-]/g,'').toLowerCase();
+const renderList=()=>{const q=$('q').value.trim();const nq=norm(q);
+  const r=W.filter(w=>(fLv==='0'||String(w.l)===fLv)&&(fSt==='a'||String(status(w.i))===fSt)&&(!q||w.h.includes(q)||w.ko.includes(q)||[...w.h].some(c=>CH[c]&&CH[c][1].includes(q))||(nq&&w.sy.some((x,j)=>norm(w.sy.slice(j).map(y=>y[0]).join('')).startsWith(nq)))));
+  $('cnt').textContent=`${r.length}개 단어`;
+  $('list').innerHTML=r.map(w=>`<div class="row" data-row="${w.i}" role="button" tabindex="0" aria-expanded="false"><span class="n">${w.i}</span><span class="hz">${[...w.h].map(c=>WCS.has(c)?`<u>${esc(c)}</u>`:esc(c)).join('')}</span><span class="m"><b class="py">${pyHTML(w)}</b><span><span class="dot s${status(w.i)}"></span>${esc(w.ko)}</span><em>${esc(posKo(w.pos))}</em></span><button class="spk" data-say="${w.i}" aria-label="${esc(w.h)} 발음 듣기">${SPK}</button></div>`).join('')||'<p class="count">찾는 단어가 없어요.</p>'};
+
+/* writing */
+const renderWriting=()=>{$('wgrid').innerHTML=WC.map(c=>`<button data-c="${esc(c)}" class="${st.wr[c]?'on':''}" aria-pressed="${!!st.wr[c]}" aria-label="${esc(c)}"><span class="sq hz"><span>${esc(c)}</span></span></button>`).join('');
+  $('wCnt').textContent=`${WC.filter(c=>st.wr[c]).length} / 100 완료`};
+
+const toggleRow=rw=>{const nx=rw.nextElementSibling;if(nx&&nx.classList.contains('rowd')){nx.remove();rw.setAttribute('aria-expanded','false');return}
+  rw.insertAdjacentHTML('afterend',`<div class="rowd">${hjHTML(BY[+rw.dataset.row])}</div>`);rw.setAttribute('aria-expanded','true')};
+$('list').addEventListener('keydown',e=>{const rw=e.target.closest('.row');if(rw&&(e.key==='Enter'||e.key===' ')&&e.target===rw){e.preventDefault();toggleRow(rw)}});
+const renderAll=()=>{stats();renderPath();renderList();renderWriting()};
+const route=()=>{const h=location.hash.slice(1);const v=['path','words','writing'].includes(h)?h:'path';
+  ['path','words','writing'].forEach(k=>{$('v-'+k).classList.toggle('on',k===v);$('tab-'+k).classList.toggle('on',k===v)})};
+
+document.addEventListener('click',e=>{const sp=e.target.closest('[data-say]');if(sp){play(+sp.dataset.say);return}
+  const rw=e.target.closest('.row');if(rw){toggleRow(rw);return}
+  const n=e.target.closest('.node');if(n){startLesson(+n.dataset.l);return}
+  const o=e.target.closest('.opt');if(o&&L){choose(+o.dataset.o);return}
+  const c=e.target.closest('#wgrid button');if(c){const k=c.dataset.c;if(st.wr[k])delete st.wr[k];else st.wr[k]=1;save();renderWriting()}});
+$('revBtn').addEventListener('click',startReview);
+$('lx').addEventListener('click',close);
+$('lgo').addEventListener('click',go);
+$('q').addEventListener('input',renderList);
+[['fLv',v=>fLv=v],['fSt',v=>fSt=v]].forEach(([id,f])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f(b.dataset.v);$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderList()}));
+document.addEventListener('keydown',e=>{if(!L)return;if(e.key==='Escape')close();else if(e.key==='Enter'){e.preventDefault();if(!$('lgo').disabled)go()}else if(/^[1-4]$/.test(e.key)){const s=L.steps[L.idx];if(s&&s.k==='q')choose(+e.key-1)}});
+window.addEventListener('hashchange',route);
+route();renderAll();
+}
+</script>
+</body>
+</html>
